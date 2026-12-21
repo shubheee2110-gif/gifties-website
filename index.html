@@ -36,6 +36,7 @@ nav button:hover{color:var(--rose-dark)}
 .page-wrap{padding:42px 6% 65px}.back{border:0;background:transparent;color:var(--rose-dark);font-weight:700;margin-bottom:22px}.page-title{text-align:center;margin-bottom:28px}.page-title h1{font:36px Georgia,serif;color:var(--dark);margin-bottom:8px}.page-title p{color:var(--muted)}
 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-card{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 4px 13px #efd8e055}.product-art{height:220px}.product-info{padding:16px}.product-info h3{font:20px Georgia,serif;color:var(--dark);margin-bottom:6px}.product-info p{font-size:13px;color:var(--muted);min-height:38px}.product-price{font-size:16px;font-weight:700;color:var(--rose-dark);margin:12px 0}.product-actions{display:flex;gap:8px;flex-wrap:wrap}.small-btn{border:1px solid var(--border);border-radius:20px;background:#fff8fa;color:var(--dark);padding:9px 13px;font-size:13px}.small-btn.primary-small{background:var(--rose);color:#fff;border-color:var(--rose)}
 .builder{max-width:850px;margin:auto;background:white;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:0 5px 18px #efd8e055}.step{padding:20px 0;border-bottom:1px solid #f2e2e8}.step:last-child{border-bottom:0}.step h3{font:22px Georgia,serif;color:var(--dark);margin-bottom:12px}.muted{font-size:13px;color:var(--muted);margin-bottom:13px}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{display:flex;align-items:center;gap:9px;padding:13px;border:1px solid var(--border);border-radius:11px;background:#fff9fb}.choice input{width:auto;accent-color:var(--rose)}.field{margin:12px 0}.field label,.field-label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:9px;padding:11px;background:#fffafd;color:var(--text)}.field textarea{min-height:78px;resize:vertical}.qty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);padding:11px;border-radius:10px;background:#fff9fb}.qty-row input{width:76px;padding:8px;border:1px solid var(--border);border-radius:7px}.catalog-group{margin-top:15px}.catalog-group h4{color:var(--dark);margin-bottom:9px}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-item{border:1px solid var(--border);border-radius:11px;padding:12px;background:#fff9fb}.catalog-item label{display:flex;align-items:flex-start;gap:8px;font-weight:600;font-size:13px}.catalog-item input{width:auto;margin-top:3px;accent-color:var(--rose)}.catalog-item small{display:block;color:var(--muted);margin:5px 0 0 22px}.catalog-item input[type=number]{width:68px;margin:8px 0 0 22px;padding:6px;border:1px solid var(--border);border-radius:6px}
+.addon-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0 22px}.addon-controls small{margin:0;color:var(--muted)}.addon-controls label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}.addon-controls input[type=number]{width:65px;margin:0;padding:6px}.addon-controls select{max-width:125px;padding:6px;border:1px solid var(--border);border-radius:6px;background:white;color:var(--text);font-size:12px}.pipe-controls{align-items:flex-end}.catalog-item input:disabled,.catalog-item select:disabled{opacity:.5;cursor:not-allowed}
 .price-box{background:var(--pink);border-radius:14px;padding:18px;text-align:center;margin:20px 0}.price-box strong{display:block;font-size:30px;color:var(--dark);margin:5px}.note{font-size:12px;color:#896879;line-height:1.5}.builder-submit{width:100%;padding:14px}
 .cart-panel{position:fixed;inset:0;background:#0008;z-index:50;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart-content{background:white;width:min(520px,100%);height:100%;overflow-y:auto;padding:23px}.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.cart-head h2{font:26px Georgia,serif;color:var(--dark)}.close{border:0;background:none;color:var(--dark);font-size:28px}.cart-item{border-bottom:1px solid var(--border);padding:15px 0}.cart-item h4{color:var(--dark);margin-bottom:5px}.cart-item p{color:var(--muted);font-size:12px;margin:3px 0}.cart-row{display:flex;align-items:center;gap:8px;margin-top:9px}.cart-row button{border:1px solid var(--border);background:#fff7fa;border-radius:6px;padding:5px 9px}.cart-total{font-weight:700;font-size:20px;margin:20px 0;color:var(--dark)}
 .checkout-box{max-width:650px;margin:0 auto;background:white;padding:25px;border:1px solid var(--border);border-radius:17px;text-align:center}.checkout-box h2{font:26px Georgia,serif;color:var(--dark);margin-bottom:12px}.status{display:inline-block;padding:6px 12px;border-radius:20px;background:#fff0d9;color:#805b24;font-size:12px;font-weight:700;margin:12px 0}.empty{text-align:center;background:white;padding:40px;border:1px dashed var(--border);border-radius:15px;color:var(--muted)}
@@ -121,13 +122,36 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
       </div>
 
       <div id="addons-step" class="step" hidden>
-        <h3>03. Add your favourite things</h3>
-        <p class="muted">You can choose more than one item and change quantities.</p>
-        <div class="qty-grid">
-          <div class="qty-row"><label for="snacks">🍿 Snacks</label><input id="snacks" type="number" min="0" max="20" value="0"></div>
-          <div class="qty-row"><label for="pipe-cleaner">🌸 Pipe-cleaner crafts</label><input id="pipe-cleaner" type="number" min="0" max="20" value="0"></div>
-          <div class="qty-row"><label for="ribbons">🎀 Ribbons</label><input id="ribbons" type="number" min="0" max="20" value="0"></div>
-          <div class="qty-row"><label for="chocolates">🍫 Chocolates</label><input id="chocolates" type="number" min="0" max="20" value="0"></div>
+        <h3>03. Choose your add-ons</h3>
+        <p class="muted">Choose the exact snacks and chocolates you want. You can select multiple items and set quantities.</p>
+
+        <div class="catalog-group">
+          <h4>🍿 Snacks</h4>
+          <div id="snacks-list" class="catalog-grid"></div>
+        </div>
+
+        <div class="catalog-group">
+          <h4>🍫 Chocolates</h4>
+          <div id="chocolates-list" class="catalog-grid"></div>
+        </div>
+
+        <div class="catalog-group">
+          <h4>🌸 Pipe-cleaner flowers</h4>
+          <p class="muted">Choose the flower type, its colour and quantity.</p>
+          <div id="pipe-flowers-list" class="catalog-grid"></div>
+        </div>
+
+        <div class="catalog-group">
+          <h4>🎀 Ribbon</h4>
+          <label class="choice"><input type="checkbox" id="ribbon-added"> Add a ribbon</label>
+          <div class="field" id="ribbon-colour-wrap" hidden>
+            <label for="ribbon-colour">Choose ribbon colour</label>
+            <select id="ribbon-colour" disabled>
+              <option>Pastel Pink</option><option>Red</option><option>White</option>
+              <option>Lavender</option><option>Cream</option><option>Baby Blue</option>
+              <option>Black</option><option>Gold</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -217,8 +241,34 @@ const PRICES = {
   perFlower:25,
   bouquetWrap:{basic:0,premium:60},
   hamper:{small:250,medium:400,large:600},
-  addons:{snacks:30,pipeCleaner:50,ribbons:20,chocolates:40}
+  ribbon:20
 };
+
+// EXAMPLE ADD-ON CATALOGUE. Replace these names and prices with the exact
+// snacks, chocolates and pipe-cleaner flowers you plan to offer.
+const ADDON_CATALOG = {
+  snacks: [
+    {id:"snack-chips", name:"Chips packet", price:25},
+    {id:"snack-cookies", name:"Cookies", price:40},
+    {id:"snack-popcorn", name:"Popcorn", price:35},
+    {id:"snack-namkeen", name:"Namkeen packet", price:30}
+  ],
+  chocolates: [
+    {id:"choc-milk", name:"Milk chocolate bar", price:40},
+    {id:"choc-wafer", name:"Chocolate wafer", price:30},
+    {id:"choc-mini", name:"Mini chocolate pack", price:25},
+    {id:"choc-assorted", name:"Assorted chocolates", price:80}
+  ],
+  pipeFlowers: [
+    {id:"pipe-rose", name:"Rose", price:50},
+    {id:"pipe-tulip", name:"Tulip", price:45},
+    {id:"pipe-daisy", name:"Daisy", price:45},
+    {id:"pipe-sunflower", name:"Sunflower", price:55},
+    {id:"pipe-lavender", name:"Lavender stem", price:40}
+  ]
+};
+
+const PIPE_FLOWER_COLOURS = ["Pink","Red","White","Yellow","Purple","Blue","Peach","Mixed colours"];
 
 const CATEGORY_INFO = {
   bouquets:{title:"Our Bouquets ♡",description:"Handmade bouquets, created to make special moments unforgettable."},
@@ -295,7 +345,61 @@ function selectedBeauty(){
     if(product){const quantityInput=document.querySelector(`[data-beauty-qty="${CSS.escape(id)}"]`);const quantity=Math.max(1,Math.min(10,Number(quantityInput?.value)||1));selected.push({...product,quantity})}
   });return selected;
 }
-function qty(id){return Math.max(0,Math.min(20,Number($(id).value)||0))}
+function selectedCatalogue(category){
+  const selected=[];
+  document.querySelectorAll(`[data-addon-category="${category}"]:checked`).forEach(check=>{
+    const item=(ADDON_CATALOG[category]||[]).find(entry=>entry.id===check.dataset.itemId);
+    const controls=check.closest(".catalog-item");
+    const quantityInput=controls?.querySelector("[data-addon-qty]");
+    const quantity=Math.max(1,Math.min(20,Number(quantityInput?.value)||1));
+    if(item)selected.push({...item,quantity});
+  });
+  return selected;
+}
+function selectedPipeFlowers(){
+  const selected=[];
+  document.querySelectorAll("[data-pipe-flower]:checked").forEach(check=>{
+    const item=ADDON_CATALOG.pipeFlowers.find(entry=>entry.id===check.dataset.itemId);
+    const controls=check.closest(".catalog-item");
+    const quantityInput=controls?.querySelector("[data-pipe-qty]");
+    const colourInput=controls?.querySelector("[data-pipe-colour]");
+    const quantity=Math.max(1,Math.min(20,Number(quantityInput?.value)||1));
+    if(item)selected.push({...item,quantity,colour:colourInput?.value||"Pink"});
+  });
+  return selected;
+}
+function renderSelectableCatalogue(category,targetId){
+  const target=$(targetId);
+  const items=ADDON_CATALOG[category]||[];
+  target.innerHTML=items.map(item=>`
+    <div class="catalog-item">
+      <label><input type="checkbox" data-addon-category="${category}" data-item-id="${safe(item.id)}"> ${safe(item.name)}</label>
+      <div class="addon-controls">
+        <small>₹${Number(item.price)} each</small>
+        <label>Qty <input type="number" min="1" max="20" value="1" data-addon-qty disabled></label>
+      </div>
+    </div>`).join("");
+}
+function renderPipeFlowers(){
+  const target=$("pipe-flowers-list");
+  target.innerHTML=ADDON_CATALOG.pipeFlowers.map(item=>`
+    <div class="catalog-item">
+      <label><input type="checkbox" data-pipe-flower data-item-id="${safe(item.id)}"> ${safe(item.name)}</label>
+      <small>₹${Number(item.price)} each</small>
+      <div class="addon-controls pipe-controls">
+        <label>Colour
+          <select data-pipe-colour disabled>${PIPE_FLOWER_COLOURS.map(colour=>`<option>${safe(colour)}</option>`).join("")}</select>
+        </label>
+        <label>Qty
+          <input type="number" min="1" max="20" value="1" data-pipe-qty disabled>
+        </label>
+      </div>
+    </div>`).join("");
+}
+function selectedRibbon(){
+  if(!$("ribbon-added").checked)return null;
+  return {colour:$("ribbon-colour").value,price:PRICES.ribbon};
+}
 function calculateCustomPrice(){
   const base=selectedBase();if(!base)return 0;let total=0;
   if(base==="bouquet"){
@@ -303,37 +407,76 @@ function calculateCustomPrice(){
     total+=PRICES.bouquetBase+flowers*PRICES.perFlower;
     total+=PRICES.bouquetWrap[$("bouquet-wrap-style").value]||0;
   }else total+=PRICES.hamper[$("hamper-size").value]||0;
-  total+=qty("snacks")*PRICES.addons.snacks;
-  total+=qty("pipe-cleaner")*PRICES.addons.pipeCleaner;
-  total+=qty("ribbons")*PRICES.addons.ribbons;
-  total+=qty("chocolates")*PRICES.addons.chocolates;
+  total+=selectedCatalogue("snacks").reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
+  total+=selectedCatalogue("chocolates").reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
+  total+=selectedPipeFlowers().reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
+  const ribbon=selectedRibbon();if(ribbon)total+=Number(ribbon.price);
   total+=selectedBeauty().reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
   return total;
 }
 function updateCustomPrice(){if(!selectedBase())return;$("estimated-price").textContent=calculateCustomPrice().toFixed(0)}
-["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","snacks","pipe-cleaner","ribbons","chocolates"].forEach(id=>$(id).addEventListener("input",updateCustomPrice));
-["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","snacks","pipe-cleaner","ribbons","chocolates"].forEach(id=>$(id).addEventListener("change",updateCustomPrice));
+["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","ribbon-colour"].forEach(id=>$(id).addEventListener("input",updateCustomPrice));
+["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","ribbon-colour"].forEach(id=>$(id).addEventListener("change",updateCustomPrice));
+$("addons-step").addEventListener("change",event=>{
+  const check=event.target;
+  if(check.matches("[data-addon-category]")){
+    const quantity=check.closest(".catalog-item")?.querySelector("[data-addon-qty]");
+    if(quantity)quantity.disabled=!check.checked;
+  }
+  if(check.matches("[data-pipe-flower]")){
+    const controls=check.closest(".catalog-item");
+    controls?.querySelectorAll("[data-pipe-colour], [data-pipe-qty]").forEach(input=>input.disabled=!check.checked);
+  }
+  if(check.id==="ribbon-added"){
+    $("ribbon-colour-wrap").hidden=!check.checked;
+    $("ribbon-colour").disabled=!check.checked;
+  }
+  updateCustomPrice();
+});
+$("addons-step").addEventListener("input",updateCustomPrice);
 $("beauty-step").addEventListener("input",updateCustomPrice);
 function resetCustomForm(){
   $("custom-form").reset();
   document.querySelectorAll("[data-beauty-check]").forEach(el=>el.checked=false);
+  document.querySelectorAll("[data-addon-category]").forEach(check=>{
+    check.checked=false;
+    const quantity=check.closest(".catalog-item")?.querySelector("[data-addon-qty]");
+    if(quantity){quantity.value=1;quantity.disabled=true;}
+  });
+  document.querySelectorAll("[data-pipe-flower]").forEach(check=>{
+    check.checked=false;
+    const controls=check.closest(".catalog-item");
+    controls?.querySelectorAll("[data-pipe-colour], [data-pipe-qty]").forEach(input=>input.disabled=true);
+    const qtyInput=controls?.querySelector("[data-pipe-qty]");if(qtyInput)qtyInput.value=1;
+  });
+  $("ribbon-added").checked=false;
+  $("ribbon-colour-wrap").hidden=true;
+  $("ribbon-colour").disabled=true;
   setCustomSections();
 }
 $("custom-form").addEventListener("submit",event=>{
   event.preventDefault();const base=selectedBase();if(!base){alert("Please choose a bouquet or hamper first.");return}
-  const extras={snacks:qty("snacks"),pipeCleaner:qty("pipe-cleaner"),ribbons:qty("ribbons"),chocolates:qty("chocolates")};
   const details=[];
   if(base==="bouquet"){
-    details.push(`${Math.max(1,Math.min(50,Number($("flower-count").value)||1))} flowers`);
+    details.push(`${Math.max(1,Math.min(50,Number($("flower-count").value)||1))} bouquet flowers`);
     details.push(`Flower colour: ${$("flower-colour").value}`);
     details.push(`Wrapping paper: ${$("bouquet-wrap-colour").value}`);
     details.push(`Wrapping style: ${$("bouquet-wrap-style").value}`);
   }else{details.push(`Hamper size: ${$("hamper-size").value}`);details.push(`Theme: ${$("hamper-theme").value}`)}
-  Object.entries(extras).forEach(([key,value])=>{if(value)details.push(`${key}: ${value}`)});
+
+  const snacks=selectedCatalogue("snacks");
+  const chocolates=selectedCatalogue("chocolates");
+  const pipeFlowers=selectedPipeFlowers();
+  const ribbon=selectedRibbon();
+  snacks.forEach(item=>details.push(`Snack: ${item.name} × ${item.quantity} (₹${item.price} each)`));
+  chocolates.forEach(item=>details.push(`Chocolate: ${item.name} × ${item.quantity} (₹${item.price} each)`));
+  pipeFlowers.forEach(item=>details.push(`Pipe-cleaner ${item.name} × ${item.quantity}, colour: ${item.colour} (₹${item.price} each)`));
+  if(ribbon)details.push(`Ribbon colour: ${ribbon.colour} (₹${ribbon.price})`);
+
   const beauty=selectedBeauty();beauty.forEach(item=>details.push(`${item.name} × ${item.quantity}`));
   const additional=$("additional-items").value.trim();const message=$("personal-message").value.trim();const instructions=$("gift-instructions").value.trim();
   if(additional)details.push(`Additional items requested: ${additional}`);if(message)details.push(`Personal message: ${message}`);if(instructions)details.push(`Special instructions: ${instructions}`);
-  const item={lineId:makeId(),kind:"custom",name:base==="bouquet"?"Custom Bouquet":"Custom Hamper",price:calculateCustomPrice(),quantity:1,details,needsQuote:Boolean(additional||instructions),base,options:{flowerColour:base==="bouquet"?$("flower-colour").value:null,wrapColour:base==="bouquet"?$("bouquet-wrap-colour").value:null,wrapStyle:base==="bouquet"?$("bouquet-wrap-style").value:null,hamperSize:base==="hamper"?$("hamper-size").value:null,hamperTheme:base==="hamper"?$("hamper-theme").value:null},beauty};
+  const item={lineId:makeId(),kind:"custom",name:base==="bouquet"?"Custom Bouquet":"Custom Hamper",price:calculateCustomPrice(),quantity:1,details,needsQuote:Boolean(additional||instructions),base,options:{flowerColour:base==="bouquet"?$("flower-colour").value:null,wrapColour:base==="bouquet"?$("bouquet-wrap-colour").value:null,wrapStyle:base==="bouquet"?$("bouquet-wrap-style").value:null,hamperSize:base==="hamper"?$("hamper-size").value:null,hamperTheme:base==="hamper"?$("hamper-theme").value:null},addons:{snacks,chocolates,pipeFlowers,ribbon},beauty};
   cart.push(item);updateCart();resetCustomForm();showCart();
 });
 
@@ -364,7 +507,7 @@ document.querySelectorAll("[data-back-collection]").forEach(button=>button.addEv
 $("explore").addEventListener("click",()=>$ ("categories").scrollIntoView({behavior:"smooth"}));
 document.querySelectorAll("[data-back-cart]").forEach(button=>button.addEventListener("click",()=>{showScreen("home-screen");showCart()}));
 
-renderBeautyList("skincare");renderBeautyList("makeup");updateCart();
+renderSelectableCatalogue("snacks","snacks-list");renderSelectableCatalogue("chocolates","chocolates-list");renderPipeFlowers();renderBeautyList("skincare");renderBeautyList("makeup");updateCart();
 </script>
 </body>
 </html>
