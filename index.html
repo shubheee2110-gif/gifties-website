@@ -3,839 +3,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#f8dfe8">
 <title>Gifties.0 ♡ | Gifts Made With Love</title>
-
 <style>
-:root {
-  --pink: #f8dfe8;
-  --light-pink: #fff7fa;
-  --rose: #bd718c;
-  --dark-rose: #774456;
-  --text: #654653;
-  --white: #ffffff;
-  --border: #f0d3de;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--light-pink);
-  color: var(--text);
-}
-
-button, a {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-/* ANNOUNCEMENT */
-
-.announcement {
-  background: #efb9ca;
-  color: #713e53;
-  text-align: center;
-  padding: 9px;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-}
-
-/* HEADER */
-
-header {
-  background: var(--pink);
-  padding: 17px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: bold;
-  color: var(--dark-rose);
-  text-decoration: none;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: var(--dark-rose);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-nav a:hover {
-  color: var(--rose);
-}
-
-.cart-button, .primary-button {
-  background: var(--rose);
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 12px 22px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.cart-button:hover, .primary-button:hover {
-  background: #a85e7a;
-}
-
-/* HERO */
-
-.hero {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(255, 240, 246, 0.97) 0%,
-      rgba(255, 240, 246, 0.82) 42%,
-      rgba(255, 240, 246, 0.05) 100%
-    ),
-    url("hero-banner.png") center / cover no-repeat;
-
-  min-height: 430px;
-  padding: 75px 8%;
-  text-align: left;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.hero > div {
-  max-width: 520px;
-}
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(34px, 5vw, 55px);
-  color: var(--dark-rose);
-  margin-bottom: 18px;
-}
-
-.hero p {
-  font-family: Georgia, serif;
-  font-size: 19px;
-  color: #946579;
-  margin-bottom: 27px;
-}
-
-.hero-decor {
-  color: #e69bb5;
-  font-size: 30px;
-  margin-bottom: 15px;
-}
-
-/* CATEGORY SECTION */
-
-.category-section {
-  padding: 60px 6%;
-  text-align: center;
-}
-
-.section-heading {
-  margin-bottom: 32px;
-}
-
-.section-heading h2 {
-  font-family: Georgia, serif;
-  font-size: 34px;
-  color: var(--dark-rose);
-  margin-bottom: 12px;
-}
-
-.section-heading p {
-  color: #977787;
-  font-size: 15px;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.category-card {
-  display: block;
-  width: 100%;
-  text-align: left;
-  border: 1px solid var(--border);
-  background: white;
-  overflow: hidden;
-  border-radius: 17px;
-  box-shadow: 0 4px 15px #efd8e0;
-  transition: transform 0.25s, box-shadow 0.25s;
-  color: var(--text);
-}
-
-.category-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 9px 22px #e7c6d2;
-}
-
-.category-image {
-  height: 220px;
-  background: linear-gradient(145deg, #fce1e9, #fff2f6);
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.category-image .emoji {
-  font-size: 78px;
-}
-
-.category-image img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-}
-
-.category-info {
-  padding: 18px;
-  background: white;
-}
-
-.category-info h3 {
-  color: var(--dark-rose);
-  font-family: Georgia, serif;
-  font-size: 21px;
-  margin-bottom: 8px;
-}
-
-.category-info p {
-  color: #987687;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.category-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 13px;
-  color: var(--rose);
-  font-weight: bold;
-  font-size: 14px;
-}
-
-/* DECORATIVE MESSAGE */
-
-.message {
-  text-align: center;
-  padding: 30px 15px 45px;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-style: italic;
-  color: var(--rose);
-}
-
-/* COLLECTION SCREENS */
-
-.collection-screen {
-  min-height: 65vh;
-  padding: 65px 7%;
-  text-align: center;
-}
-
-.back-button {
-  display: block;
-  margin-bottom: 35px;
-  background: transparent;
-  border: none;
-  color: var(--rose);
-  font-size: 15px;
-  text-align: left;
-}
-
-.collection-icon {
-  font-size: 75px;
-  margin-bottom: 20px;
-}
-
-.collection-screen h1 {
-  font-family: Georgia, serif;
-  color: var(--dark-rose);
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-
-.collection-screen p {
-  color: #987687;
-  line-height: 1.7;
-}
-
-.collection-note {
-  margin: 40px auto 0;
-  max-width: 480px;
-  padding: 28px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  box-shadow: 0 4px 15px #efd8e0;
-}
-
-/* FOOTER */
-
-footer {
-  background: var(--pink);
-  padding: 35px 6%;
-  text-align: center;
-  color: var(--dark-rose);
-}
-
-.footer-logo {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  margin-bottom: 12px;
-}
-
-footer p {
-  margin: 8px 0;
-  font-size: 13px;
-}
-
-footer a {
-  color: var(--dark-rose);
-  text-decoration: none;
-}
-
-/* HIDDEN SCREEN */
-
-[hidden] {
-  display: none !important;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width: 850px) {
-  .category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media(max-width: 550px) {
-  header {
-    justify-content: center;
-    text-align: center;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .hero {
-    min-height: 300px;
-    padding: 60px 18px;
-  }
-
-  .category-section {
-    padding: 40px 5%;
-  }
-
-  .category-grid {
-    gap: 13px;
-  }
-
-  .category-image {
-    height: 145px;
-  }
-
-  .category-image .emoji {
-    font-size: 55px;
-  }
-
-  .category-info {
-    padding: 12px;
-  }
-
-  .category-info h3 {
-    font-size: 17px;
-  }
-
-  .category-info p {
-    font-size: 12px;
-  }
-}
+:root{--pink:#f8dfe8;--light:#fff7fa;--rose:#bd718c;--rose-dark:#a85e7a;--dark:#774456;--text:#654653;--muted:#987687;--border:#f0d3de;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d78ca7;outline-offset:2px}
+.announcement{background:#efb9ca;color:#713e53;text-align:center;padding:8px 12px;font-size:13px;letter-spacing:.3px}
+header{background:var(--pink);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 2px 9px #e9c9d533}
+.logo{font-family:Georgia,serif;font-size:29px;font-weight:bold;color:var(--dark);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:var(--dark);font-size:14px;font-weight:600}
+nav button:hover{color:var(--rose-dark)}
+.primary,.cart-button{border:0;border-radius:26px;background:var(--rose);color:white;padding:11px 19px;font-weight:700}
+.primary:hover,.cart-button:hover{background:var(--rose-dark)}
+.screen{min-height:55vh}
+[hidden]{display:none!important}
+.hero{min-height:390px;padding:65px 8%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(255,240,246,.96) 0%,rgba(255,240,246,.82) 42%,rgba(255,240,246,.08) 100%),url("hero-banner.png") center/cover no-repeat}
+.hero-copy{max-width:520px}.eyebrow{color:var(--rose);font-family:Georgia,serif;font-style:italic;font-size:17px;margin-bottom:12px}
+.hero h1{font: bold clamp(36px,5vw,57px)/1.12 Georgia,serif;color:var(--dark);margin-bottom:17px}
+.hero p{font:italic 19px Georgia,serif;color:#946579;margin-bottom:25px}
+.section{padding:55px 6%}.heading{text-align:center;margin-bottom:30px}.heading h2{font:34px Georgia,serif;color:var(--dark);margin-bottom:8px}.heading p{color:var(--muted)}
+.category-grid,.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.category-card{padding:0;border:1px solid var(--border);border-radius:17px;overflow:hidden;background:white;text-align:left;color:var(--text);box-shadow:0 4px 15px #efd8e0;transition:transform .2s,box-shadow .2s}
+.category-card:hover{transform:translateY(-5px);box-shadow:0 9px 22px #e7c6d2}
+.category-art,.product-art{height:205px;background:linear-gradient(145deg,#fce1e9,#fff2f6);display:grid;place-items:center;position:relative;overflow:hidden}
+.category-art .emoji,.product-art .emoji{font-size:75px}.category-art img,.product-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.category-info{padding:16px}.category-info h3{font:22px Georgia,serif;color:var(--dark);margin-bottom:6px}.category-info p{font-size:13px;color:var(--muted)}.card-link{margin-top:12px;color:var(--rose-dark);font-size:13px;font-weight:700}
+.tagline{text-align:center;padding:20px 12px 42px;color:var(--rose-dark);font:italic 25px Georgia,serif}
+.page-wrap{padding:42px 6% 65px}.back{border:0;background:transparent;color:var(--rose-dark);font-weight:700;margin-bottom:22px}.page-title{text-align:center;margin-bottom:28px}.page-title h1{font:36px Georgia,serif;color:var(--dark);margin-bottom:8px}.page-title p{color:var(--muted)}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-card{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 4px 13px #efd8e055}.product-art{height:220px}.product-info{padding:16px}.product-info h3{font:20px Georgia,serif;color:var(--dark);margin-bottom:6px}.product-info p{font-size:13px;color:var(--muted);min-height:38px}.product-price{font-size:16px;font-weight:700;color:var(--rose-dark);margin:12px 0}.product-actions{display:flex;gap:8px;flex-wrap:wrap}.small-btn{border:1px solid var(--border);border-radius:20px;background:#fff8fa;color:var(--dark);padding:9px 13px;font-size:13px}.small-btn.primary-small{background:var(--rose);color:#fff;border-color:var(--rose)}
+.builder{max-width:850px;margin:auto;background:white;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:0 5px 18px #efd8e055}.step{padding:20px 0;border-bottom:1px solid #f2e2e8}.step:last-child{border-bottom:0}.step h3{font:22px Georgia,serif;color:var(--dark);margin-bottom:12px}.muted{font-size:13px;color:var(--muted);margin-bottom:13px}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{display:flex;align-items:center;gap:9px;padding:13px;border:1px solid var(--border);border-radius:11px;background:#fff9fb}.choice input{width:auto;accent-color:var(--rose)}.field{margin:12px 0}.field label,.field-label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:9px;padding:11px;background:#fffafd;color:var(--text)}.field textarea{min-height:78px;resize:vertical}.qty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);padding:11px;border-radius:10px;background:#fff9fb}.qty-row input{width:76px;padding:8px;border:1px solid var(--border);border-radius:7px}.catalog-group{margin-top:15px}.catalog-group h4{color:var(--dark);margin-bottom:9px}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-item{border:1px solid var(--border);border-radius:11px;padding:12px;background:#fff9fb}.catalog-item label{display:flex;align-items:flex-start;gap:8px;font-weight:600;font-size:13px}.catalog-item input{width:auto;margin-top:3px;accent-color:var(--rose)}.catalog-item small{display:block;color:var(--muted);margin:5px 0 0 22px}.catalog-item input[type=number]{width:68px;margin:8px 0 0 22px;padding:6px;border:1px solid var(--border);border-radius:6px}
+.price-box{background:var(--pink);border-radius:14px;padding:18px;text-align:center;margin:20px 0}.price-box strong{display:block;font-size:30px;color:var(--dark);margin:5px}.note{font-size:12px;color:#896879;line-height:1.5}.builder-submit{width:100%;padding:14px}
+.cart-panel{position:fixed;inset:0;background:#0008;z-index:50;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart-content{background:white;width:min(520px,100%);height:100%;overflow-y:auto;padding:23px}.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.cart-head h2{font:26px Georgia,serif;color:var(--dark)}.close{border:0;background:none;color:var(--dark);font-size:28px}.cart-item{border-bottom:1px solid var(--border);padding:15px 0}.cart-item h4{color:var(--dark);margin-bottom:5px}.cart-item p{color:var(--muted);font-size:12px;margin:3px 0}.cart-row{display:flex;align-items:center;gap:8px;margin-top:9px}.cart-row button{border:1px solid var(--border);background:#fff7fa;border-radius:6px;padding:5px 9px}.cart-total{font-weight:700;font-size:20px;margin:20px 0;color:var(--dark)}
+.checkout-box{max-width:650px;margin:0 auto;background:white;padding:25px;border:1px solid var(--border);border-radius:17px;text-align:center}.checkout-box h2{font:26px Georgia,serif;color:var(--dark);margin-bottom:12px}.status{display:inline-block;padding:6px 12px;border-radius:20px;background:#fff0d9;color:#805b24;font-size:12px;font-weight:700;margin:12px 0}.empty{text-align:center;background:white;padding:40px;border:1px dashed var(--border);border-radius:15px;color:var(--muted)}
+footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--dark)}footer .footer-logo{font:27px Georgia,serif;margin-bottom:8px}footer p{font-size:13px;margin:6px}footer a{color:var(--dark)}
+@media(max-width:850px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{justify-content:center}nav{justify-content:center;gap:14px}.hero{min-height:330px;padding:55px 7%;background-position:60% center}.category-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category-art{height:145px}.category-art .emoji{font-size:56px}.product-art{height:150px}.section{padding:40px 5%}.page-wrap{padding:30px 5%}.two-col,.qty-grid,.catalog-grid{grid-template-columns:1fr}.heading h2,.page-title h1{font-size:29px}}
 </style>
 </head>
-
 <body>
-
-<!-- ANNOUNCEMENT -->
-
-<div class="announcement">
-  ✨ Custom Gifts • Handmade With Love ✨
-</div>
-
-<!-- HEADER -->
-
+<div class="announcement">✨ Custom Gifts • Handmade With Love ✨</div>
 <header>
-
-  <a href="#" class="logo" data-home>
-    gifties.0 ♡
-  </a>
-
+  <a href="#" class="logo" id="home-logo">gifties.0 ♡</a>
   <nav>
-    <a href="#" data-home>Home</a>
-    <a href="#categories" data-categories>Categories</a>
-    <a href="#contact">Contact</a>
+    <button type="button" data-nav="home">Home</button>
+    <button type="button" data-nav="categories">Categories</button>
+    <button type="button" data-nav="contact">Contact</button>
   </nav>
-
-  <button class="cart-button" id="cart-button">
-    🛍️ Cart (0)
-  </button>
-
+  <button class="cart-button" id="open-cart">🛍️ Cart (<span id="cart-count">0</span>)</button>
 </header>
 
 <main>
-
-<!-- HOMEPAGE -->
-
-<div id="home-page">
-
-  <section class="hero" id="home">
-
-    <div>
-      <div class="hero-decor">♡ 🎀 ✨ ♡</div>
-
-      <h1>Gifts Made With Love ♡</h1>
-
-      <p>Choose it. Customise it. Make it special.</p>
-
-      <button class="primary-button" id="explore-button">
-        Explore Our Collection →
-      </button>
-    </div>
-
+  <!-- HOME -->
+  <section id="home-screen" class="screen">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">♡ Handmade with love ♡</div>
+        <h1>Gifts Made With Love ♡</h1>
+        <p>Choose it. Customise it. Make it special.</p>
+        <button class="primary" id="explore">Explore Our Collection →</button>
+      </div>
+    </section>
+    <section class="section" id="categories">
+      <div class="heading"><h2>Explore Gifties 🎀</h2><p>Find something special or create your own.</p></div>
+      <div class="category-grid">
+        <button class="category-card" data-category="bouquets"><div class="category-art"><span class="emoji">💐</span></div><div class="category-info"><h3>Bouquets ♡</h3><p>Beautiful handmade bouquets.</p><div class="card-link">Explore Bouquets →</div></div></button>
+        <button class="category-card" data-category="hampers"><div class="category-art"><span class="emoji">🎁</span></div><div class="category-info"><h3>Hampers ♡</h3><p>Thoughtful gift combinations.</p><div class="card-link">Explore Hampers →</div></div></button>
+        <button class="category-card" data-category="cards"><div class="category-art"><span class="emoji">💌</span></div><div class="category-info"><h3>Cards ♡</h3><p>Personal handmade cards.</p><div class="card-link">Explore Cards →</div></div></button>
+        <button class="category-card" data-category="customise"><div class="category-art"><span class="emoji">🎀</span></div><div class="category-info"><h3>Customise ♡</h3><p>Build your dream gift.</p><div class="card-link">Create Your Gift →</div></div></button>
+      </div>
+    </section>
+    <div class="tagline">Little things, big happiness ♡</div>
   </section>
 
-  <!-- FOUR MAIN CATEGORIES -->
-
-  <section class="category-section" id="categories">
-
-    <div class="section-heading">
-
-      <h2>Explore Gifties 🎀</h2>
-
-      <p>
-        Find something special or create your own.
-      </p>
-
-    </div>
-
-    <div class="category-grid">
-
-      <!-- BOUQUETS -->
-
-      <button class="category-card" data-open="bouquets">
-
-        <div class="category-image">
-
-          <span class="emoji">💐</span>
-
-          <img
-            src="images/categories/bouquet.jpg"
-            alt="Handmade Bouquets"
-            onerror="this.style.display='none'"
-          >
-
-        </div>
-
-        <div class="category-info">
-
-          <h3>Bouquets ♡</h3>
-
-          <p>
-            Beautiful handmade bouquets.
-          </p>
-
-          <div class="category-link">
-            Explore Bouquets <span>→</span>
-          </div>
-
-        </div>
-
-      </button>
-
-      <!-- HAMPERS -->
-
-      <button class="category-card" data-open="hampers">
-
-        <div class="category-image">
-
-          <span class="emoji">🎁</span>
-
-          <img
-            src="images/categories/hamper.jpg"
-            alt="Gift Hampers"
-            onerror="this.style.display='none'"
-          >
-
-        </div>
-
-        <div class="category-info">
-
-          <h3>Hampers ♡</h3>
-
-          <p>
-            Thoughtful gift combinations.
-          </p>
-
-          <div class="category-link">
-            Explore Hampers <span>→</span>
-          </div>
-
-        </div>
-
-      </button>
-
-      <!-- CARDS -->
-
-      <button class="category-card" data-open="cards">
-
-        <div class="category-image">
-
-          <span class="emoji">💌</span>
-
-          <img
-            src="images/categories/cards.jpg"
-            alt="Handmade Cards"
-            onerror="this.style.display='none'"
-          >
-
-        </div>
-
-        <div class="category-info">
-
-          <h3>Cards ♡</h3>
-
-          <p>
-            Personal handmade cards.
-          </p>
-
-          <div class="category-link">
-            Explore Cards <span>→</span>
-          </div>
-
-        </div>
-
-      </button>
-
-      <!-- CUSTOMISE -->
-
-      <button class="category-card" data-open="customise">
-
-        <div class="category-image">
-
-          <span class="emoji">🎀</span>
-
-          <img
-            src="images/categories/customise.jpg"
-            alt="Customise Your Gift"
-            onerror="this.style.display='none'"
-          >
-
-        </div>
-
-        <div class="category-info">
-
-          <h3>Customise ♡</h3>
-
-          <p>
-            Build your dream gift.
-          </p>
-
-          <div class="category-link">
-            Create Your Gift <span>→</span>
-          </div>
-
-        </div>
-
-      </button>
-
-    </div>
-
+  <!-- CATEGORY COLLECTION -->
+  <section id="collection-screen" class="screen page-wrap" hidden>
+    <button class="back" type="button" data-back>← Back to Gifties</button>
+    <div class="page-title"><h1 id="collection-title">Our Bouquets ♡</h1><p id="collection-description">Handmade with love, just for you.</p></div>
+    <div id="collection-products" class="product-grid"></div>
   </section>
 
-  <div class="message">
-    Little things, big happiness ♡
-  </div>
-
-</div>
-
-<!-- TEMPORARY COLLECTION SCREENS -->
-
-<div id="collection-page" hidden>
-
-  <section class="collection-screen">
-
-    <button class="back-button" id="back-button">
-      ← Back to Gifties
-    </button>
-
-    <div class="collection-icon" id="collection-icon">
-      💐
-    </div>
-
-    <h1 id="collection-title">
-      Bouquets
-    </h1>
-
-    <p id="collection-description">
-      Discover our beautiful creations.
-    </p>
-
-    <div class="collection-note">
-
-      <h2>Something Special Is Coming ♡</h2>
-
-      <p style="margin-top:12px">
-        We're preparing this collection.
-
-        Come back soon to explore all our
-        handmade designs and choose your favourite.
-      </p>
-
-    </div>
-
+  <!-- PRODUCT DETAILS -->
+  <section id="product-screen" class="screen page-wrap" hidden>
+    <button class="back" type="button" data-back-collection>← Back to collection</button>
+    <div id="product-detail"></div>
   </section>
 
-</div>
+  <!-- CUSTOM GIFT BUILDER -->
+  <section id="custom-screen" class="screen page-wrap" hidden>
+    <button class="back" type="button" data-back>← Back to Gifties</button>
+    <div class="page-title"><h1>Create Your Own Gift ♡</h1><p>Start with a bouquet or hamper, then add your favourite things.</p></div>
+    <form id="custom-form" class="builder">
+      <div class="step">
+        <h3>01. Choose your base gift</h3>
+        <div class="two-col">
+          <label class="choice"><input type="radio" name="base" value="bouquet" required> 💐 Bouquet</label>
+          <label class="choice"><input type="radio" name="base" value="hamper" required> 🎁 Hamper</label>
+        </div>
+        <p class="note" style="margin-top:10px">Choose one base: a bouquet OR a hamper.</p>
+      </div>
 
+      <div id="bouquet-options" class="step" hidden>
+        <h3>02. Design your bouquet</h3>
+        <div class="field"><label for="flower-count">Number of flowers</label><input id="flower-count" type="number" min="1" max="50" value="5"></div>
+        <div class="field"><label for="flower-colour">Flower colour</label><select id="flower-colour"><option>Pink</option><option>Red</option><option>White</option><option>Yellow</option><option>Purple</option><option>Mixed colours</option><option>Other (describe below)</option></select></div>
+        <div class="field"><label for="bouquet-wrap-colour">Wrapping paper colour</label><select id="bouquet-wrap-colour"><option>Pastel pink</option><option>White</option><option>Lavender</option><option>Cream</option><option>Red</option><option>Mixed colours</option></select></div>
+        <div class="field"><label for="bouquet-wrap-style">Wrapping style</label><select id="bouquet-wrap-style"><option value="basic">Basic wrapping</option><option value="premium">Premium wrapping</option></select></div>
+      </div>
+
+      <div id="hamper-options" class="step" hidden>
+        <h3>02. Design your hamper</h3>
+        <div class="field"><label for="hamper-size">Hamper size</label><select id="hamper-size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></div>
+        <div class="field"><label for="hamper-theme">Hamper theme</label><select id="hamper-theme"><option>Pretty Pink</option><option>Birthday Special</option><option>Chocolate Theme</option><option>Pastel Dreams</option><option>Minimal Beige</option><option>Custom theme (describe below)</option></select></div>
+      </div>
+
+      <div id="addons-step" class="step" hidden>
+        <h3>03. Add your favourite things</h3>
+        <p class="muted">You can choose more than one item and change quantities.</p>
+        <div class="qty-grid">
+          <div class="qty-row"><label for="snacks">🍿 Snacks</label><input id="snacks" type="number" min="0" max="20" value="0"></div>
+          <div class="qty-row"><label for="pipe-cleaner">🌸 Pipe-cleaner crafts</label><input id="pipe-cleaner" type="number" min="0" max="20" value="0"></div>
+          <div class="qty-row"><label for="ribbons">🎀 Ribbons</label><input id="ribbons" type="number" min="0" max="20" value="0"></div>
+          <div class="qty-row"><label for="chocolates">🍫 Chocolates</label><input id="chocolates" type="number" min="0" max="20" value="0"></div>
+        </div>
+      </div>
+
+      <div id="beauty-step" class="step" hidden>
+        <h3>04. Skincare & Makeup</h3>
+        <p class="muted">Choose from the items currently listed in the Gifties catalogue.</p>
+        <div class="catalog-group"><h4>Skincare</h4><div id="skincare-list" class="catalog-grid"></div></div>
+        <div class="catalog-group"><h4>Makeup</h4><div id="makeup-list" class="catalog-grid"></div></div>
+      </div>
+
+      <div id="personal-step" class="step" hidden>
+        <h3>05. Add your personal touch</h3>
+        <div class="field"><label for="additional-items">Any additional items you want?</label><textarea id="additional-items" placeholder="Example: a mini teddy bear, photo, or another item."></textarea></div>
+        <div class="field"><label for="personal-message">Personal message (optional)</label><textarea id="personal-message" placeholder="Write a message for the recipient."></textarea></div>
+        <div class="field"><label for="gift-instructions">Other instructions</label><textarea id="gift-instructions" placeholder="Tell us about any special colours, details or requests."></textarea></div>
+      </div>
+
+      <div id="price-area" class="price-box" hidden>
+        <p>Estimated gift price</p><strong>₹<span id="estimated-price">0</span></strong>
+        <p class="note">Example pricing is used for this first build. Additional requests may need a separate quote; delivery is not included.</p>
+      </div>
+      <button id="add-custom" class="primary builder-submit" type="submit" hidden>Add My Custom Gift to Cart ♡</button>
+    </form>
+  </section>
+
+  <!-- CHECKOUT PREVIEW -->
+  <section id="checkout-screen" class="screen page-wrap" hidden>
+    <button class="back" type="button" data-back-cart>← Back to cart</button>
+    <div class="checkout-box">
+      <h2>Checkout ♡</h2>
+      <p>Your cart and estimated totals are ready. The secure order service and payment gateway have not been connected yet.</p>
+      <div class="status">Payment setup pending</div>
+      <p class="note">This website is currently a storefront preview. It does not submit orders, collect payment details, or verify payments. Please don't accept paid orders through this checkout yet.</p>
+      <div class="cart-total">Estimated cart total: ₹<span id="checkout-total">0</span></div>
+      <button class="primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Online payment coming after secure setup</button>
+    </div>
+  </section>
 </main>
 
-<!-- FOOTER -->
-
 <footer id="contact">
-
-  <div class="footer-logo">
-    gifties.0 ♡
-  </div>
-
+  <div class="footer-logo">gifties.0 ♡</div>
   <p>Little things, special memories.</p>
-
   <p>Handmade with love • Personalised for you</p>
-
   <p>Because you deserve something special ♡</p>
-
-  <p>
-    Instagram:
-    <a
-      href="https://www.instagram.com/gifties.0/"
-      target="_blank"
-      rel="noopener"
-    >
-      @gifties.0
-    </a>
-  </p>
-
+  <p>Instagram: <a href="https://www.instagram.com/gifties.0/" target="_blank" rel="noopener">@gifties.0</a></p>
   <p>© Gifties.0</p>
-
 </footer>
 
+<div id="cart-panel" class="cart-panel" aria-hidden="true">
+  <div class="cart-content">
+    <div class="cart-head"><h2>Your Gift Bag ♡</h2><button class="close" id="close-cart" aria-label="Close cart">×</button></div>
+    <div id="cart-items"></div>
+    <div class="cart-total">Estimated total: ₹<span id="cart-total">0</span></div>
+    <p class="note">Custom requests may require a quote. Final prices and delivery charges must be confirmed before payment.</p>
+    <button class="primary" id="checkout-button" style="width:100%;margin-top:16px">Continue to Checkout</button>
+  </div>
+</div>
+
 <script>
+// =============================================
+// EDITABLE PRODUCT CATALOGUE
+// Replace sample names, descriptions, prices and image paths with your real products.
+// Sample prices are demonstrations, NOT confirmed Gifties prices.
+// =============================================
+const PRODUCTS = [
+  {id:"bqt-01",category:"bouquets",name:"Pink Rose Bouquet",description:"A soft pink handmade bouquet for a special moment.",price:399,emoji:"💐",image:""},
+  {id:"bqt-02",category:"bouquets",name:"Mixed Flower Bouquet",description:"A cheerful mix of handmade flowers.",price:499,emoji:"🌷",image:""},
+  {id:"bqt-03",category:"bouquets",name:"Mini Bouquet",description:"A little bouquet made with love.",price:249,emoji:"🌸",image:""},
+  {id:"ham-01",category:"hampers",name:"Pretty Pink Hamper",description:"A pastel gift hamper with a sweet theme.",price:499,emoji:"🎁",image:""},
+  {id:"ham-02",category:"hampers",name:"Chocolate Hamper",description:"A chocolate-themed gift combination.",price:599,emoji:"🍫",image:""},
+  {id:"ham-03",category:"hampers",name:"Birthday Surprise Hamper",description:"A cheerful hamper for birthdays.",price:699,emoji:"🎀",image:""},
+  {id:"card-01",category:"cards",name:"Heart Birthday Card",description:"A handmade heart-themed birthday card.",price:149,emoji:"💌",image:""},
+  {id:"card-02",category:"cards",name:"Personalised Greeting Card",description:"A handmade card with a personal message.",price:199,emoji:"💗",image:""},
+  {id:"card-03",category:"cards",name:"Mini Note Card",description:"A small card for a thoughtful note.",price:99,emoji:"💟",image:""}
+];
 
-// --------------------------------------
-// CATEGORY INFORMATION
-// --------------------------------------
-
-const categories = {
-
-  bouquets: {
-    title: "Our Bouquets ♡",
-    icon: "💐",
-    description:
-      "Beautiful handmade bouquets, created to make special moments unforgettable."
-  },
-
-  hampers: {
-    title: "Our Gift Hampers ♡",
-    icon: "🎁",
-    description:
-      "Thoughtful gift combinations, made specially for your loved ones."
-  },
-
-  cards: {
-    title: "Our Handmade Cards ♡",
-    icon: "💌",
-    description:
-      "Personalised cards filled with love and beautiful little details."
-  },
-
-  customise: {
-    title: "Create Your Own Gift ♡",
-    icon: "🎀",
-    description:
-      "Choose your favourite items and design a gift that is completely yours."
-  }
-
+// Add your own skincare and makeup products here when you are ready.
+// Example: {id:"skin-01", name:"Lip Balm", price:120}
+const BEAUTY_PRODUCTS = {
+  skincare: [],
+  makeup: []
 };
 
-// --------------------------------------
-// SHOW HOMEPAGE
-// --------------------------------------
+// Sample custom-builder prices. Edit these to match your actual material and labour costs.
+const PRICES = {
+  bouquetBase:100,
+  perFlower:25,
+  bouquetWrap:{basic:0,premium:60},
+  hamper:{small:250,medium:400,large:600},
+  addons:{snacks:30,pipeCleaner:50,ribbons:20,chocolates:40}
+};
 
-function showHome() {
+const CATEGORY_INFO = {
+  bouquets:{title:"Our Bouquets ♡",description:"Handmade bouquets, created to make special moments unforgettable."},
+  hampers:{title:"Our Gift Hampers ♡",description:"Thoughtful gift combinations, made specially for your loved ones."},
+  cards:{title:"Our Handmade Cards ♡",description:"Personalised cards filled with love and beautiful little details."}
+};
 
-  document.getElementById("home-page").hidden = false;
+const screenIds=["home-screen","collection-screen","product-screen","custom-screen","checkout-screen"];
+let currentCategory="bouquets";
+let currentProduct=null;
+let cart=loadCart();
 
-  document.getElementById("collection-page").hidden = true;
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+function $(id){return document.getElementById(id)}
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]))}
+function loadCart(){try{const saved=JSON.parse(localStorage.getItem("gifties-cart-v3")||"[]");return Array.isArray(saved)?saved:[]}catch{return []}}
+function saveCart(){localStorage.setItem("gifties-cart-v3",JSON.stringify(cart))}
+function showScreen(id){screenIds.forEach(screenId=>$(screenId).hidden=screenId!==id);window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){showScreen("home-screen")}
+function openCategory(category){
+  if(category==="customise"){showScreen("custom-screen");return}
+  currentCategory=category;
+  const info=CATEGORY_INFO[category];
+  $("collection-title").textContent=info.title;
+  $("collection-description").textContent=info.description;
+  renderProducts(category);
+  showScreen("collection-screen");
 }
-
-// --------------------------------------
-// OPEN CATEGORY SCREEN
-// --------------------------------------
-
-function openCategory(category) {
-
-  const selected = categories[category];
-
-  if (!selected) return;
-
-  document.getElementById("home-page").hidden = true;
-
-  document.getElementById("collection-page").hidden = false;
-
-  document.getElementById("collection-title").textContent =
-    selected.title;
-
-  document.getElementById("collection-icon").textContent =
-    selected.icon;
-
-  document.getElementById("collection-description").textContent =
-    selected.description;
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+function renderProducts(category){
+  const list=PRODUCTS.filter(p=>p.category===category);
+  const container=$("collection-products");
+  if(!list.length){container.innerHTML='<div class="empty">Products are being added to this collection ♡</div>';return}
+  container.innerHTML=list.map(p=>`
+    <article class="product-card">
+      <div class="product-art">${p.image?`<img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.remove()">`:""}<span class="emoji">${safe(p.emoji)}</span></div>
+      <div class="product-info"><h3>${safe(p.name)}</h3><p>${safe(p.description)}</p><div class="product-price">₹${Number(p.price).toFixed(0)}</div>
+      <div class="product-actions"><button class="small-btn" data-view="${safe(p.id)}">View Details</button><button class="small-btn primary-small" data-add="${safe(p.id)}">Add to Cart</button></div></div>
+    </article>`).join("");
+  container.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>openProduct(btn.dataset.view)));
+  container.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>addReadyProduct(btn.dataset.add)));
 }
+function openProduct(id){
+  const p=PRODUCTS.find(item=>item.id===id);if(!p)return;currentProduct=p;
+  $("product-detail").innerHTML=`<div class="checkout-box"><div class="product-art" style="border-radius:14px;margin-bottom:20px">${p.image?`<img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.remove()">`:""}<span class="emoji">${safe(p.emoji)}</span></div><h1 class="page-title" style="font-size:30px">${safe(p.name)}</h1><p>${safe(p.description)}</p><div class="cart-total">₹${Number(p.price).toFixed(0)}</div><button class="primary" id="detail-add">Add to Cart ♡</button></div>`;
+  $("detail-add").addEventListener("click",()=>{addReadyProduct(p.id);showCart()});showScreen("product-screen");
+}
+function addReadyProduct(id){
+  const p=PRODUCTS.find(item=>item.id===id);if(!p)return;
+  const existing=cart.find(item=>item.kind==="ready"&&item.productId===id);
+  if(existing)existing.quantity++;else cart.push({lineId:makeId(),kind:"ready",productId:p.id,name:p.name,price:Number(p.price),quantity:1,details:[p.description]});
+  updateCart();
+}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 
-// --------------------------------------
-// CATEGORY CARD CLICKS
-// --------------------------------------
-
-document.querySelectorAll("[data-open]").forEach(card => {
-
-  card.addEventListener("click", () => {
-
-    openCategory(card.dataset.open);
-
-  });
-
+// CUSTOMISER
+function selectedBase(){return document.querySelector('input[name="base"]:checked')?.value||""}
+function setCustomSections(){
+  const base=selectedBase();
+  $("bouquet-options").hidden=base!=="bouquet";
+  $("hamper-options").hidden=base!=="hamper";
+  ["addons-step","beauty-step","personal-step","price-area","add-custom"].forEach(id=>$(id).hidden=!base);
+  updateCustomPrice();
+}
+document.querySelectorAll('input[name="base"]').forEach(input=>input.addEventListener("change",setCustomSections));
+function renderBeautyList(category){
+  const target=$(category+"-list");const items=BEAUTY_PRODUCTS[category]||[];
+  if(!items.length){target.innerHTML='<p class="note">No '+category+' products listed yet. You can add your own products to BEAUTY_PRODUCTS in the code.</p>';return}
+  target.innerHTML=items.map(item=>`<div class="catalog-item"><label><input type="checkbox" data-beauty-check="${safe(item.id)}"> ${safe(item.name)}</label><small>₹${Number(item.price)}</small><input type="number" min="1" max="10" value="1" data-beauty-qty="${safe(item.id)}" aria-label="Quantity for ${safe(item.name)}"></div>`).join("");
+}
+function selectedBeauty(){
+  const selected=[];
+  document.querySelectorAll("[data-beauty-check]:checked").forEach(check=>{
+    const id=check.dataset.beautyCheck;
+    const product=[...BEAUTY_PRODUCTS.skincare,...BEAUTY_PRODUCTS.makeup].find(p=>p.id===id);
+    if(product){const quantityInput=document.querySelector(`[data-beauty-qty="${CSS.escape(id)}"]`);const quantity=Math.max(1,Math.min(10,Number(quantityInput?.value)||1));selected.push({...product,quantity})}
+  });return selected;
+}
+function qty(id){return Math.max(0,Math.min(20,Number($(id).value)||0))}
+function calculateCustomPrice(){
+  const base=selectedBase();if(!base)return 0;let total=0;
+  if(base==="bouquet"){
+    const flowers=Math.max(1,Math.min(50,Number($("flower-count").value)||1));
+    total+=PRICES.bouquetBase+flowers*PRICES.perFlower;
+    total+=PRICES.bouquetWrap[$("bouquet-wrap-style").value]||0;
+  }else total+=PRICES.hamper[$("hamper-size").value]||0;
+  total+=qty("snacks")*PRICES.addons.snacks;
+  total+=qty("pipe-cleaner")*PRICES.addons.pipeCleaner;
+  total+=qty("ribbons")*PRICES.addons.ribbons;
+  total+=qty("chocolates")*PRICES.addons.chocolates;
+  total+=selectedBeauty().reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
+  return total;
+}
+function updateCustomPrice(){if(!selectedBase())return;$("estimated-price").textContent=calculateCustomPrice().toFixed(0)}
+["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","snacks","pipe-cleaner","ribbons","chocolates"].forEach(id=>$(id).addEventListener("input",updateCustomPrice));
+["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","snacks","pipe-cleaner","ribbons","chocolates"].forEach(id=>$(id).addEventListener("change",updateCustomPrice));
+$("beauty-step").addEventListener("input",updateCustomPrice);
+function resetCustomForm(){
+  $("custom-form").reset();
+  document.querySelectorAll("[data-beauty-check]").forEach(el=>el.checked=false);
+  setCustomSections();
+}
+$("custom-form").addEventListener("submit",event=>{
+  event.preventDefault();const base=selectedBase();if(!base){alert("Please choose a bouquet or hamper first.");return}
+  const extras={snacks:qty("snacks"),pipeCleaner:qty("pipe-cleaner"),ribbons:qty("ribbons"),chocolates:qty("chocolates")};
+  const details=[];
+  if(base==="bouquet"){
+    details.push(`${Math.max(1,Math.min(50,Number($("flower-count").value)||1))} flowers`);
+    details.push(`Flower colour: ${$("flower-colour").value}`);
+    details.push(`Wrapping paper: ${$("bouquet-wrap-colour").value}`);
+    details.push(`Wrapping style: ${$("bouquet-wrap-style").value}`);
+  }else{details.push(`Hamper size: ${$("hamper-size").value}`);details.push(`Theme: ${$("hamper-theme").value}`)}
+  Object.entries(extras).forEach(([key,value])=>{if(value)details.push(`${key}: ${value}`)});
+  const beauty=selectedBeauty();beauty.forEach(item=>details.push(`${item.name} × ${item.quantity}`));
+  const additional=$("additional-items").value.trim();const message=$("personal-message").value.trim();const instructions=$("gift-instructions").value.trim();
+  if(additional)details.push(`Additional items requested: ${additional}`);if(message)details.push(`Personal message: ${message}`);if(instructions)details.push(`Special instructions: ${instructions}`);
+  const item={lineId:makeId(),kind:"custom",name:base==="bouquet"?"Custom Bouquet":"Custom Hamper",price:calculateCustomPrice(),quantity:1,details,needsQuote:Boolean(additional||instructions),base,options:{flowerColour:base==="bouquet"?$("flower-colour").value:null,wrapColour:base==="bouquet"?$("bouquet-wrap-colour").value:null,wrapStyle:base==="bouquet"?$("bouquet-wrap-style").value:null,hamperSize:base==="hamper"?$("hamper-size").value:null,hamperTheme:base==="hamper"?$("hamper-theme").value:null},beauty};
+  cart.push(item);updateCart();resetCustomForm();showCart();
 });
 
-// --------------------------------------
-// HOME NAVIGATION
-// --------------------------------------
+// CART
+function updateCart(){
+  const count=cart.reduce((sum,item)=>sum+item.quantity,0);const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  $("cart-count").textContent=count;$("cart-total").textContent=total.toFixed(0);$("checkout-total").textContent=total.toFixed(0);
+  const container=$("cart-items");
+  if(!cart.length){container.innerHTML='<div class="empty">Your gift bag is empty ♡</div>';saveCart();return}
+  container.innerHTML=cart.map(item=>`<div class="cart-item"><h4>${safe(item.name)}</h4>${(item.details||[]).map(detail=>`<p>${safe(detail)}</p>`).join("")}<p>${item.needsQuote?"Estimated price — quote needed":"Estimated price"}: ₹${Number(item.price).toFixed(0)}</p><div class="cart-row"><button data-cart="minus" data-id="${safe(item.lineId)}">−</button><span>${item.quantity}</span><button data-cart="plus" data-id="${safe(item.lineId)}">+</button><button data-cart="remove" data-id="${safe(item.lineId)}">Remove</button></div></div>`).join("");
+  saveCart();
+}
+$("cart-items").addEventListener("click",event=>{const btn=event.target.closest("[data-cart]");if(!btn)return;const item=cart.find(x=>x.lineId===btn.dataset.id);if(!item)return;switch(btn.dataset.cart){case"plus":item.quantity++;break;case"minus":item.quantity--;if(item.quantity<=0)cart=cart.filter(x=>x.lineId!==item.lineId);break;case"remove":cart=cart.filter(x=>x.lineId!==item.lineId);break}updateCart()});
+function showCart(){$("cart-panel").classList.add("open");$("cart-panel").setAttribute("aria-hidden","false")}
+function closeCart(){$("cart-panel").classList.remove("open");$("cart-panel").setAttribute("aria-hidden","true")}
+$("open-cart").addEventListener("click",showCart);$("close-cart").addEventListener("click",closeCart);
+$("cart-panel").addEventListener("click",event=>{if(event.target===$("cart-panel"))closeCart()});
+$("checkout-button").addEventListener("click",()=>{if(!cart.length){alert("Your cart is empty.");return}closeCart();showScreen("checkout-screen")});
 
-document.querySelectorAll("[data-home]").forEach(link => {
+// NAVIGATION
+$("home-logo").addEventListener("click",event=>{event.preventDefault();goHome()});
+document.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>openCategory(button.dataset.category)));
+document.querySelectorAll("[data-nav]").forEach(button=>button.addEventListener("click",()=>{
+  const target=button.dataset.nav;if(target==="home")goHome();else if(target==="categories"){goHome();setTimeout(()=>$ ("categories").scrollIntoView({behavior:"smooth"}),80)}else if(target==="contact")$("contact").scrollIntoView({behavior:"smooth"});
+}));
+document.querySelectorAll("[data-back]").forEach(button=>button.addEventListener("click",goHome));
+document.querySelectorAll("[data-back-collection]").forEach(button=>button.addEventListener("click",()=>openCategory(currentCategory)));
+$("explore").addEventListener("click",()=>$ ("categories").scrollIntoView({behavior:"smooth"}));
+document.querySelectorAll("[data-back-cart]").forEach(button=>button.addEventListener("click",()=>{showScreen("home-screen");showCart()}));
 
-  link.addEventListener("click", event => {
-
-    event.preventDefault();
-
-    showHome();
-
-  });
-
-});
-
-// --------------------------------------
-// CATEGORY NAVIGATION
-// --------------------------------------
-
-document.querySelectorAll("[data-categories]").forEach(link => {
-
-  link.addEventListener("click", event => {
-
-    event.preventDefault();
-
-    showHome();
-
-    setTimeout(() => {
-
-      document.getElementById("categories").scrollIntoView({
-        behavior: "smooth"
-      });
-
-    }, 100);
-
-  });
-
-});
-
-// --------------------------------------
-// BACK BUTTON
-// --------------------------------------
-
-document.getElementById("back-button").addEventListener(
-  "click",
-  showHome
-);
-
-// --------------------------------------
-// EXPLORE BUTTON
-// --------------------------------------
-
-document.getElementById("explore-button").addEventListener(
-  "click",
-  () => {
-
-    document.getElementById("categories").scrollIntoView({
-      behavior: "smooth"
-    });
-
-  }
-);
-
-// --------------------------------------
-// CART PLACEHOLDER
-// --------------------------------------
-
-document.getElementById("cart-button").addEventListener(
-  "click",
-  () => {
-
-    alert(
-      "Your Gifties shopping cart is coming soon! ♡"
-    );
-
-  }
-);
-
+renderBeautyList("skincare");renderBeautyList("makeup");updateCart();
 </script>
-
 </body>
 </html>
