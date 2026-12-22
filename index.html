@@ -41,6 +41,29 @@ nav button:hover{color:var(--rose-dark)}
 .cart-panel{position:fixed;inset:0;background:#0008;z-index:50;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart-content{background:white;width:min(520px,100%);height:100%;overflow-y:auto;padding:23px}.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.cart-head h2{font:26px Georgia,serif;color:var(--dark)}.close{border:0;background:none;color:var(--dark);font-size:28px}.cart-item{border-bottom:1px solid var(--border);padding:15px 0}.cart-item h4{color:var(--dark);margin-bottom:5px}.cart-item p{color:var(--muted);font-size:12px;margin:3px 0}.cart-row{display:flex;align-items:center;gap:8px;margin-top:9px}.cart-row button{border:1px solid var(--border);background:#fff7fa;border-radius:6px;padding:5px 9px}.cart-total{font-weight:700;font-size:20px;margin:20px 0;color:var(--dark)}
 .checkout-box{max-width:650px;margin:0 auto;background:white;padding:25px;border:1px solid var(--border);border-radius:17px;text-align:center}.checkout-box h2{font:26px Georgia,serif;color:var(--dark);margin-bottom:12px}.status{display:inline-block;padding:6px 12px;border-radius:20px;background:#fff0d9;color:#805b24;font-size:12px;font-weight:700;margin:12px 0}.empty{text-align:center;background:white;padding:40px;border:1px dashed var(--border);border-radius:15px;color:var(--muted)}
 footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--dark)}footer .footer-logo{font:27px Georgia,serif;margin-bottom:8px}footer p{font-size:13px;margin:6px}footer a{color:var(--dark)}
+
+.delivery-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.delivery-choice{display:flex;align-items:flex-start;gap:9px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff9fb;cursor:pointer}
+.delivery-choice input{width:auto;margin-top:3px;accent-color:var(--rose)}
+.urgent-note{background:#fff2dc;border:1px solid #f0d6a8;color:#765321;padding:13px 15px;border-radius:11px;font-size:13px;line-height:1.55;margin-top:12px}
+.recommendation{background:#f8edf2;border:1px solid #e9cbd7;border-radius:12px;padding:13px 15px;margin-top:13px;color:var(--dark);font-size:13px;line-height:1.55}
+.recommendation button{margin-top:9px;border:0;border-radius:18px;background:var(--rose);color:#fff;padding:8px 13px;font-weight:700;font-size:12px}
+.preview-card{background:#fffafd;border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:12px}
+.preview-art{min-height:190px;border-radius:13px;background:linear-gradient(145deg,#fff1f5,#f7dce7);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px;overflow:hidden}
+.preview-bouquet{position:relative;width:210px;height:175px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.preview-blooms{min-height:108px;max-width:190px;display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:2px;z-index:2}
+.preview-flower{font-size:32px;filter:drop-shadow(0 2px 2px #a75d7733)}
+.preview-wrap{width:125px;height:65px;margin-top:-3px;background:var(--wrap-color,#f3c7d5);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);border-bottom:5px solid #d99bb0;position:relative}
+.preview-wrap:after{content:"";position:absolute;left:48%;top:40%;width:18px;height:18px;border-radius:50%;background:#b96f88;box-shadow:-12px -6px 0 -3px #b96f88,12px -6px 0 -3px #b96f88}
+.preview-hamper{width:220px;min-height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
+.preview-hamper-top{width:190px;height:50px;background:#d9a8b8;border:5px solid #bd8298;border-radius:14px 14px 5px 5px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:27px;z-index:2}
+.preview-hamper-box{width:175px;height:82px;background:var(--wrap-color,#f3c7d5);border:5px solid #bd8298;border-top:0;border-radius:0 0 13px 13px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:24px;flex-wrap:wrap;padding:8px}
+.preview-summary{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.preview-chip{background:#f8e8ee;color:var(--dark);border-radius:20px;padding:6px 10px;font-size:12px}
+.preview-footnote{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.55}
+.catalog-item .urgent-tag{display:inline-block;margin-left:5px;color:#5d815e;background:#eaf5eb;border-radius:10px;padding:2px 6px;font-size:10px}
+@media(max-width:560px){.delivery-options{grid-template-columns:1fr}.preview-art{min-height:165px}.preview-bouquet{transform:scale(.9)}}
+
 @media(max-width:850px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){header{justify-content:center}nav{justify-content:center;gap:14px}.hero{min-height:330px;padding:55px 7%;background-position:60% center}.category-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category-art{height:145px}.category-art .emoji{font-size:56px}.product-art{height:150px}.section{padding:40px 5%}.page-wrap{padding:30px 5%}.two-col,.qty-grid,.catalog-grid{grid-template-columns:1fr}.heading h2,.page-title h1{font-size:29px}}
 </style>
@@ -107,71 +130,81 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
         <p class="note" style="margin-top:10px">Choose one base: a bouquet OR a hamper.</p>
       </div>
 
+      <div id="delivery-step" class="step" hidden>
+        <h3>02. When would you like it delivered?</h3>
+        <p class="muted">Choose an expected delivery date, or select urgent delivery to see only items marked as available for urgent orders.</p>
+        <div class="delivery-options">
+          <label class="delivery-choice"><input type="radio" name="delivery-mode" value="scheduled" checked> <span><strong>Choose a delivery date</strong><br><small>Plan your gift in advance.</small></span></label>
+          <label class="delivery-choice"><input type="radio" name="delivery-mode" value="urgent"> <span><strong>Urgent order</strong><br><small>Show currently available urgent options.</small></span></label>
+        </div>
+        <div class="field" id="delivery-date-wrap">
+          <label for="delivery-date">Expected delivery date</label>
+          <input id="delivery-date" type="date" required>
+        </div>
+        <div id="urgent-note" class="urgent-note" hidden><strong>Urgent delivery options:</strong> Only products marked as available for urgent delivery are shown below. Availability and delivery timing must still be confirmed before an order is accepted.</div>
+      </div>
+
       <div id="bouquet-options" class="step" hidden>
-        <h3>02. Design your bouquet</h3>
-        <div class="field"><label for="flower-count">Number of flowers</label><input id="flower-count" type="number" min="1" max="50" value="5"></div>
-        <div class="field"><label for="flower-colour">Flower colour</label><select id="flower-colour"><option>Pink</option><option>Red</option><option>White</option><option>Yellow</option><option>Purple</option><option>Mixed colours</option><option>Other (describe below)</option></select></div>
+        <h3>03. Choose your bouquet wrapping</h3>
         <div class="field"><label for="bouquet-wrap-colour">Wrapping paper colour</label><select id="bouquet-wrap-colour"><option>Pastel pink</option><option>White</option><option>Lavender</option><option>Cream</option><option>Red</option><option>Mixed colours</option></select></div>
         <div class="field"><label for="bouquet-wrap-style">Wrapping style</label><select id="bouquet-wrap-style"><option value="basic">Basic wrapping</option><option value="premium">Premium wrapping</option></select></div>
       </div>
 
       <div id="hamper-options" class="step" hidden>
-        <h3>02. Design your hamper</h3>
+        <h3>03. Design your hamper</h3>
         <div class="field"><label for="hamper-size">Hamper size</label><select id="hamper-size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></div>
         <div class="field"><label for="hamper-theme">Hamper theme</label><select id="hamper-theme"><option>Pretty Pink</option><option>Birthday Special</option><option>Chocolate Theme</option><option>Pastel Dreams</option><option>Minimal Beige</option><option>Custom theme (describe below)</option></select></div>
       </div>
 
-      <div id="addons-step" class="step" hidden>
-        <h3>03. Choose your add-ons</h3>
-        <p class="muted">Choose the exact snacks and chocolates you want. You can select multiple items and set quantities.</p>
-
-        <div class="catalog-group">
-          <h4>🍿 Snacks</h4>
-          <div id="snacks-list" class="catalog-grid"></div>
-        </div>
-
-        <div class="catalog-group">
-          <h4>🍫 Chocolates</h4>
-          <div id="chocolates-list" class="catalog-grid"></div>
-        </div>
-
+      <div id="flower-step" class="step" hidden>
+        <h3>04. Choose your handmade flowers</h3>
         <div class="catalog-group">
           <h4>🌸 Pipe-cleaner flowers</h4>
-          <p class="muted">Choose the flower type, its colour and quantity.</p>
+          <p class="muted">Choose the flower types, colours and quantities you want. You can select more than one type.</p>
           <div id="pipe-flowers-list" class="catalog-grid"></div>
+          <div id="flower-recommendation" class="recommendation" hidden></div>
         </div>
-
         <div class="catalog-group">
-          <h4>🎀 Ribbon</h4>
-          <label class="choice"><input type="checkbox" id="ribbon-added"> Add a ribbon</label>
-          <div class="field" id="ribbon-colour-wrap" hidden>
-            <label for="ribbon-colour">Choose ribbon colour</label>
-            <select id="ribbon-colour" disabled>
-              <option>Pastel Pink</option><option>Red</option><option>White</option>
-              <option>Lavender</option><option>Cream</option><option>Baby Blue</option>
-              <option>Black</option><option>Gold</option>
-            </select>
-          </div>
+          <h4>🌹 Ribbon rose flowers</h4>
+          <p class="muted">These are ribbon roses, not ribbon bows. Choose a colour and quantity.</p>
+          <div id="ribbon-rose-list" class="catalog-grid"></div>
         </div>
       </div>
 
+      <div id="addons-step" class="step" hidden>
+        <h3>05. Choose your add-ons</h3>
+        <p class="muted">Choose individual snacks and chocolates. You can select multiple items and adjust each quantity.</p>
+        <div class="catalog-group"><h4>🍿 Snacks</h4><div id="snacks-list" class="catalog-grid"></div></div>
+        <div class="catalog-group"><h4>🍫 Chocolates</h4><div id="chocolates-list" class="catalog-grid"></div></div>
+      </div>
+
       <div id="beauty-step" class="step" hidden>
-        <h3>04. Skincare & Makeup</h3>
+        <h3>06. Skincare & Makeup</h3>
         <p class="muted">Choose from the items currently listed in the Gifties catalogue.</p>
         <div class="catalog-group"><h4>Skincare</h4><div id="skincare-list" class="catalog-grid"></div></div>
         <div class="catalog-group"><h4>Makeup</h4><div id="makeup-list" class="catalog-grid"></div></div>
       </div>
 
       <div id="personal-step" class="step" hidden>
-        <h3>05. Add your personal touch</h3>
+        <h3>07. Add your personal touch</h3>
         <div class="field"><label for="additional-items">Any additional items you want?</label><textarea id="additional-items" placeholder="Example: a mini teddy bear, photo, or another item."></textarea></div>
         <div class="field"><label for="personal-message">Personal message (optional)</label><textarea id="personal-message" placeholder="Write a message for the recipient."></textarea></div>
         <div class="field"><label for="gift-instructions">Other instructions</label><textarea id="gift-instructions" placeholder="Tell us about any special colours, details or requests."></textarea></div>
       </div>
 
+      <div id="preview-step" class="step" hidden>
+        <h3>08. Preview your gift ♡</h3>
+        <p class="muted">Your preview updates as you change your selections.</p>
+        <div class="preview-card">
+          <div id="preview-art" class="preview-art"><span style="font-size:48px">🎁</span></div>
+          <div id="preview-summary" class="preview-summary"></div>
+          <p class="preview-footnote">This is a live visual mock-up of your choices, not an AI-generated product photograph. A true AI image preview needs a secure server connection; an AI API key must not be placed in this public website. You can still go back and change any selection before adding your gift to the cart.</p>
+        </div>
+      </div>
+
       <div id="price-area" class="price-box" hidden>
         <p>Estimated gift price</p><strong>₹<span id="estimated-price">0</span></strong>
-        <p class="note">Example pricing is used for this first build. Additional requests may need a separate quote; delivery is not included.</p>
+        <p class="note">Demonstration prices are used in this build. Additional requests and delivery charges may change the final quote.</p>
       </div>
       <button id="add-custom" class="primary builder-submit" type="submit" hidden>Add My Custom Gift to Cart ♡</button>
     </form>
@@ -235,40 +268,43 @@ const BEAUTY_PRODUCTS = {
   makeup: []
 };
 
-// Sample custom-builder prices. Edit these to match your actual material and labour costs.
+// Sample custom-builder prices. Replace these with your real costs before launch.
 const PRICES = {
   bouquetBase:100,
-  perFlower:25,
   bouquetWrap:{basic:0,premium:60},
   hamper:{small:250,medium:400,large:600},
-  ribbon:20
+  ribbonRose:35
 };
 
-// EXAMPLE ADD-ON CATALOGUE. Replace these names and prices with the exact
-// snacks, chocolates and pipe-cleaner flowers you plan to offer.
+// Example catalogues. urgentAvailable controls what appears when Urgent order is selected.
 const ADDON_CATALOG = {
   snacks: [
-    {id:"snack-chips", name:"Chips packet", price:25},
-    {id:"snack-cookies", name:"Cookies", price:40},
-    {id:"snack-popcorn", name:"Popcorn", price:35},
-    {id:"snack-namkeen", name:"Namkeen packet", price:30}
+    {id:"snack-chips", name:"Chips packet", price:25, emoji:"🍟", urgentAvailable:true},
+    {id:"snack-cookies", name:"Cookies", price:40, emoji:"🍪", urgentAvailable:true},
+    {id:"snack-popcorn", name:"Popcorn", price:35, emoji:"🍿", urgentAvailable:false},
+    {id:"snack-namkeen", name:"Namkeen packet", price:30, emoji:"🥨", urgentAvailable:true}
   ],
   chocolates: [
-    {id:"choc-milk", name:"Milk chocolate bar", price:40},
-    {id:"choc-wafer", name:"Chocolate wafer", price:30},
-    {id:"choc-mini", name:"Mini chocolate pack", price:25},
-    {id:"choc-assorted", name:"Assorted chocolates", price:80}
+    {id:"choc-milk", name:"Milk chocolate bar", price:40, emoji:"🍫", urgentAvailable:true},
+    {id:"choc-wafer", name:"Chocolate wafer", price:30, emoji:"🍫", urgentAvailable:true},
+    {id:"choc-mini", name:"Mini chocolate pack", price:25, emoji:"🍬", urgentAvailable:false},
+    {id:"choc-assorted", name:"Assorted chocolates", price:80, emoji:"🍬", urgentAvailable:false}
   ],
   pipeFlowers: [
-    {id:"pipe-rose", name:"Rose", price:50},
-    {id:"pipe-tulip", name:"Tulip", price:45},
-    {id:"pipe-daisy", name:"Daisy", price:45},
-    {id:"pipe-sunflower", name:"Sunflower", price:55},
-    {id:"pipe-lavender", name:"Lavender stem", price:40}
+    {id:"pipe-rose", name:"Rose", price:50, emoji:"🌹", urgentAvailable:true},
+    {id:"pipe-tulip", name:"Tulip", price:45, emoji:"🌷", urgentAvailable:true},
+    {id:"pipe-lily", name:"Lily", price:55, emoji:"🌸", urgentAvailable:true},
+    {id:"pipe-daisy", name:"Daisy", price:45, emoji:"🌼", urgentAvailable:true},
+    {id:"pipe-sunflower", name:"Sunflower", price:55, emoji:"🌻", urgentAvailable:true},
+    {id:"pipe-lavender", name:"Lavender stem", price:40, emoji:"🪻", urgentAvailable:false}
+  ],
+  ribbonRoses: [
+    {id:"ribbon-rose", name:"Ribbon rose flower", price:35, emoji:"🌹", urgentAvailable:true}
   ]
 };
 
 const PIPE_FLOWER_COLOURS = ["Pink","Red","White","Yellow","Purple","Blue","Peach","Mixed colours"];
+const RIBBON_ROSE_COLOURS = ["Pastel Pink","Hot Pink","Red","White","Cream","Lavender","Baby Blue","Yellow"];
 
 const CATEGORY_INFO = {
   bouquets:{title:"Our Bouquets ♡",description:"Handmade bouquets, created to make special moments unforgettable."},
@@ -284,7 +320,7 @@ let cart=loadCart();
 function $(id){return document.getElementById(id)}
 function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]))}
 function loadCart(){try{const saved=JSON.parse(localStorage.getItem("gifties-cart-v3")||"[]");return Array.isArray(saved)?saved:[]}catch{return []}}
-function saveCart(){localStorage.setItem("gifties-cart-v3",JSON.stringify(cart))}
+function saveCart(){try{localStorage.setItem("gifties-cart-v3",JSON.stringify(cart))}catch(error){console.warn("Cart could not be saved in this browser session.",error)}}
 function showScreen(id){screenIds.forEach(screenId=>$(screenId).hidden=screenId!==id);window.scrollTo({top:0,behavior:"smooth"})}
 function goHome(){showScreen("home-screen")}
 function openCategory(category){
@@ -324,159 +360,244 @@ function makeId(){return Date.now().toString(36)+Math.random().toString(36).slic
 
 // CUSTOMISER
 function selectedBase(){return document.querySelector('input[name="base"]:checked')?.value||""}
+function isUrgent(){return document.querySelector('input[name="delivery-mode"]:checked')?.value==="urgent"}
+function selectedDelivery(){
+  if(isUrgent())return {mode:"urgent",date:"As soon as possible"};
+  return {mode:"scheduled",date:$("delivery-date").value||"Not selected"};
+}
+function setMinimumDeliveryDate(){
+  const now=new Date();
+  const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $("delivery-date").min=localDate;
+}
 function setCustomSections(){
   const base=selectedBase();
+  $("delivery-step").hidden=!base;
   $("bouquet-options").hidden=base!=="bouquet";
   $("hamper-options").hidden=base!=="hamper";
-  ["addons-step","beauty-step","personal-step","price-area","add-custom"].forEach(id=>$(id).hidden=!base);
+  ["flower-step","addons-step","beauty-step","personal-step","preview-step","price-area","add-custom"].forEach(id=>$(id).hidden=!base);
+  updateDeliveryUI();
   updateCustomPrice();
+  renderGiftPreview();
 }
 document.querySelectorAll('input[name="base"]').forEach(input=>input.addEventListener("change",setCustomSections));
+
+function catalogueItems(category){
+  const items=category==="skincare"||category==="makeup"?(BEAUTY_PRODUCTS[category]||[]):(ADDON_CATALOG[category]||[]);
+  return isUrgent()?items.filter(item=>item.urgentAvailable===true):items;
+}
+function captureCatalogueSelections(){
+  const state={addons:{},pipe:{},ribbon:{},beauty:{}};
+  document.querySelectorAll("[data-addon-category]:checked").forEach(check=>{
+    const card=check.closest(".catalog-item");state.addons[check.dataset.itemId]={quantity:card?.querySelector("[data-addon-qty]")?.value||1};
+  });
+  document.querySelectorAll("[data-pipe-flower]:checked").forEach(check=>{
+    const card=check.closest(".catalog-item");state.pipe[check.dataset.itemId]={quantity:card?.querySelector("[data-pipe-qty]")?.value||1,colour:card?.querySelector("[data-pipe-colour]")?.value||"Pink"};
+  });
+  const ribbonCheck=$("ribbon-rose-added");
+  if(ribbonCheck?.checked)state.ribbon["ribbon-rose"]={quantity:$("ribbon-rose-qty").value||1,colour:$("ribbon-rose-colour").value||"Pastel Pink"};
+  document.querySelectorAll("[data-beauty-check]:checked").forEach(check=>{
+    state.beauty[check.dataset.beautyCheck]={quantity:document.querySelector(`[data-beauty-qty="${CSS.escape(check.dataset.beautyCheck)}"]`)?.value||1};
+  });
+  return state;
+}
+function restoreCatalogueSelections(state){
+  document.querySelectorAll("[data-addon-category]").forEach(check=>{
+    const saved=state.addons[check.dataset.itemId];if(!saved)return;
+    check.checked=true;const qty=check.closest(".catalog-item")?.querySelector("[data-addon-qty]");if(qty){qty.disabled=false;qty.value=saved.quantity;}
+  });
+  document.querySelectorAll("[data-pipe-flower]").forEach(check=>{
+    const saved=state.pipe[check.dataset.itemId];if(!saved)return;
+    check.checked=true;const card=check.closest(".catalog-item");const qty=card?.querySelector("[data-pipe-qty]");const colour=card?.querySelector("[data-pipe-colour]");if(qty){qty.disabled=false;qty.value=saved.quantity;}if(colour){colour.disabled=false;colour.value=saved.colour;}
+  });
+  const ribbon=state.ribbon["ribbon-rose"];
+  if(ribbon){$("ribbon-rose-added").checked=true;$("ribbon-rose-colour").disabled=false;$("ribbon-rose-qty").disabled=false;$("ribbon-rose-colour").value=ribbon.colour;$("ribbon-rose-qty").value=ribbon.quantity;}
+  document.querySelectorAll("[data-beauty-check]").forEach(check=>{
+    const saved=state.beauty[check.dataset.beautyCheck];if(!saved)return;
+    check.checked=true;const qty=document.querySelector(`[data-beauty-qty="${CSS.escape(check.dataset.beautyCheck)}"]`);if(qty){qty.disabled=false;qty.value=saved.quantity;}
+  });
+}
+function renderAllCatalogues(state={addons:{},pipe:{},ribbon:{},beauty:{}}){
+  renderSelectableCatalogue("snacks","snacks-list");
+  renderSelectableCatalogue("chocolates","chocolates-list");
+  renderPipeFlowers();
+  renderRibbonRoses();
+  renderBeautyList("skincare");
+  renderBeautyList("makeup");
+  restoreCatalogueSelections(state);
+  updateFlowerRecommendation();
+  updateCustomPrice();
+  renderGiftPreview();
+}
+function updateDeliveryUI(){
+  const urgent=isUrgent();
+  $("delivery-date-wrap").hidden=urgent;
+  $("delivery-date").required=!urgent;
+  $("urgent-note").hidden=!urgent;
+}
+document.querySelectorAll('input[name="delivery-mode"]').forEach(input=>input.addEventListener("change",()=>{
+  const state=captureCatalogueSelections();
+  updateDeliveryUI();
+  renderAllCatalogues(state);
+}));
+
 function renderBeautyList(category){
-  const target=$(category+"-list");const items=BEAUTY_PRODUCTS[category]||[];
-  if(!items.length){target.innerHTML='<p class="note">No '+category+' products listed yet. You can add your own products to BEAUTY_PRODUCTS in the code.</p>';return}
-  target.innerHTML=items.map(item=>`<div class="catalog-item"><label><input type="checkbox" data-beauty-check="${safe(item.id)}"> ${safe(item.name)}</label><small>₹${Number(item.price)}</small><input type="number" min="1" max="10" value="1" data-beauty-qty="${safe(item.id)}" aria-label="Quantity for ${safe(item.name)}"></div>`).join("");
+  const target=$(category+"-list");const items=catalogueItems(category);
+  if(!items.length){target.innerHTML='<p class="note">No '+category+' products are currently listed'+(isUrgent()? ' for urgent delivery':'')+'. More items may be added later.</p>';return}
+  target.innerHTML=items.map(item=>`<div class="catalog-item"><label><input type="checkbox" data-beauty-check="${safe(item.id)}"> ${safe(item.name)}</label><small>₹${Number(item.price)}${isUrgent()?' <span class="urgent-tag">Urgent available</span>':''}</small><div class="addon-controls"><label>Qty <input type="number" min="1" max="10" value="1" data-beauty-qty="${safe(item.id)}" disabled></label></div></div>`).join("");
 }
 function selectedBeauty(){
   const selected=[];
   document.querySelectorAll("[data-beauty-check]:checked").forEach(check=>{
     const id=check.dataset.beautyCheck;
     const product=[...BEAUTY_PRODUCTS.skincare,...BEAUTY_PRODUCTS.makeup].find(p=>p.id===id);
-    if(product){const quantityInput=document.querySelector(`[data-beauty-qty="${CSS.escape(id)}"]`);const quantity=Math.max(1,Math.min(10,Number(quantityInput?.value)||1));selected.push({...product,quantity})}
+    if(product){const quantityInput=document.querySelector(`[data-beauty-qty="${CSS.escape(id)}"]`);const quantity=Math.max(1,Math.min(10,Number(quantityInput?.value)||1));const category=BEAUTY_PRODUCTS.skincare.some(p=>p.id===id)?"skincare":"makeup";selected.push({...product,category,quantity});}
   });return selected;
 }
 function selectedCatalogue(category){
   const selected=[];
   document.querySelectorAll(`[data-addon-category="${category}"]:checked`).forEach(check=>{
     const item=(ADDON_CATALOG[category]||[]).find(entry=>entry.id===check.dataset.itemId);
-    const controls=check.closest(".catalog-item");
-    const quantityInput=controls?.querySelector("[data-addon-qty]");
+    const controls=check.closest(".catalog-item");const quantityInput=controls?.querySelector("[data-addon-qty]");
     const quantity=Math.max(1,Math.min(20,Number(quantityInput?.value)||1));
     if(item)selected.push({...item,quantity});
-  });
-  return selected;
+  });return selected;
 }
 function selectedPipeFlowers(){
   const selected=[];
   document.querySelectorAll("[data-pipe-flower]:checked").forEach(check=>{
-    const item=ADDON_CATALOG.pipeFlowers.find(entry=>entry.id===check.dataset.itemId);
-    const controls=check.closest(".catalog-item");
-    const quantityInput=controls?.querySelector("[data-pipe-qty]");
-    const colourInput=controls?.querySelector("[data-pipe-colour]");
-    const quantity=Math.max(1,Math.min(20,Number(quantityInput?.value)||1));
-    if(item)selected.push({...item,quantity,colour:colourInput?.value||"Pink"});
-  });
-  return selected;
+    const item=ADDON_CATALOG.pipeFlowers.find(entry=>entry.id===check.dataset.itemId);const card=check.closest(".catalog-item");
+    const quantity=Math.max(1,Math.min(20,Number(card?.querySelector("[data-pipe-qty]")?.value)||1));
+    const colour=card?.querySelector("[data-pipe-colour]")?.value||"Pink";
+    if(item)selected.push({...item,quantity,colour});
+  });return selected;
+}
+function selectedRibbonRoses(){
+  if(!$("ribbon-rose-added").checked)return [];
+  const item=ADDON_CATALOG.ribbonRoses[0];
+  return item?[{...item,quantity:Math.max(1,Math.min(20,Number($("ribbon-rose-qty").value)||1)),colour:$("ribbon-rose-colour").value||"Pastel Pink"}]:[];
 }
 function renderSelectableCatalogue(category,targetId){
-  const target=$(targetId);
-  const items=ADDON_CATALOG[category]||[];
-  target.innerHTML=items.map(item=>`
-    <div class="catalog-item">
-      <label><input type="checkbox" data-addon-category="${category}" data-item-id="${safe(item.id)}"> ${safe(item.name)}</label>
-      <div class="addon-controls">
-        <small>₹${Number(item.price)} each</small>
-        <label>Qty <input type="number" min="1" max="20" value="1" data-addon-qty disabled></label>
-      </div>
-    </div>`).join("");
+  const target=$(targetId);const items=catalogueItems(category);
+  if(!items.length){target.innerHTML='<p class="note">No '+category+' items are currently listed'+(isUrgent()?' for urgent delivery':'')+'.</p>';return;}
+  target.innerHTML=items.map(item=>`<div class="catalog-item"><label><input type="checkbox" data-addon-category="${category}" data-item-id="${safe(item.id)}"> ${safe(item.name)}</label><small>₹${Number(item.price)} each ${isUrgent()?'<span class="urgent-tag">Urgent available</span>':''}</small><div class="addon-controls"><label>Qty <input type="number" min="1" max="20" value="1" data-addon-qty disabled></label></div></div>`).join("");
 }
 function renderPipeFlowers(){
-  const target=$("pipe-flowers-list");
-  target.innerHTML=ADDON_CATALOG.pipeFlowers.map(item=>`
-    <div class="catalog-item">
-      <label><input type="checkbox" data-pipe-flower data-item-id="${safe(item.id)}"> ${safe(item.name)}</label>
-      <small>₹${Number(item.price)} each</small>
-      <div class="addon-controls pipe-controls">
-        <label>Colour
-          <select data-pipe-colour disabled>${PIPE_FLOWER_COLOURS.map(colour=>`<option>${safe(colour)}</option>`).join("")}</select>
-        </label>
-        <label>Qty
-          <input type="number" min="1" max="20" value="1" data-pipe-qty disabled>
-        </label>
-      </div>
-    </div>`).join("");
+  const target=$("pipe-flowers-list");const items=catalogueItems("pipeFlowers");
+  if(!items.length){target.innerHTML='<p class="note">No pipe-cleaner flowers are currently listed for urgent delivery.</p>';return;}
+  target.innerHTML=items.map(item=>`<div class="catalog-item"><label><input type="checkbox" data-pipe-flower data-item-id="${safe(item.id)}"> ${safe(item.emoji||"🌸")} ${safe(item.name)}</label><small>₹${Number(item.price)} each ${isUrgent()?'<span class="urgent-tag">Urgent available</span>':''}</small><div class="addon-controls pipe-controls"><label>Colour <select data-pipe-colour disabled>${PIPE_FLOWER_COLOURS.map(colour=>`<option>${safe(colour)}</option>`).join("")}</select></label><label>Qty <input type="number" min="1" max="20" value="1" data-pipe-qty disabled></label></div></div>`).join("");
 }
-function selectedRibbon(){
-  if(!$("ribbon-added").checked)return null;
-  return {colour:$("ribbon-colour").value,price:PRICES.ribbon};
+function renderRibbonRoses(){
+  const target=$("ribbon-rose-list");const items=catalogueItems("ribbonRoses");
+  if(!items.length){target.innerHTML='<p class="note">Ribbon rose flowers are not currently available for urgent delivery.</p>';return;}
+  const item=items[0];
+  target.innerHTML=`<div class="catalog-item"><label><input type="checkbox" id="ribbon-rose-added"> 🌹 ${safe(item.name)}</label><small>₹${Number(item.price)} each ${isUrgent()?'<span class="urgent-tag">Urgent available</span>':''}</small><div class="addon-controls pipe-controls"><label>Colour <select id="ribbon-rose-colour" disabled>${RIBBON_ROSE_COLOURS.map(colour=>`<option>${safe(colour)}</option>`).join("")}</select></label><label>Qty <input id="ribbon-rose-qty" type="number" min="1" max="20" value="1" disabled></label></div></div>`;
 }
+function getDeliveryFeeEstimate(){return 0;}
 function calculateCustomPrice(){
   const base=selectedBase();if(!base)return 0;let total=0;
-  if(base==="bouquet"){
-    const flowers=Math.max(1,Math.min(50,Number($("flower-count").value)||1));
-    total+=PRICES.bouquetBase+flowers*PRICES.perFlower;
-    total+=PRICES.bouquetWrap[$("bouquet-wrap-style").value]||0;
-  }else total+=PRICES.hamper[$("hamper-size").value]||0;
+  if(base==="bouquet")total+=PRICES.bouquetBase+(PRICES.bouquetWrap[$("bouquet-wrap-style").value]||0);
+  else total+=PRICES.hamper[$("hamper-size").value]||0;
   total+=selectedCatalogue("snacks").reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
   total+=selectedCatalogue("chocolates").reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
   total+=selectedPipeFlowers().reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
-  const ribbon=selectedRibbon();if(ribbon)total+=Number(ribbon.price);
+  total+=selectedRibbonRoses().reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
   total+=selectedBeauty().reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
-  return total;
+  return total+getDeliveryFeeEstimate();
 }
-function updateCustomPrice(){if(!selectedBase())return;$("estimated-price").textContent=calculateCustomPrice().toFixed(0)}
-["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","ribbon-colour"].forEach(id=>$(id).addEventListener("input",updateCustomPrice));
-["flower-count","flower-colour","bouquet-wrap-colour","bouquet-wrap-style","hamper-size","hamper-theme","ribbon-colour"].forEach(id=>$(id).addEventListener("change",updateCustomPrice));
-$("addons-step").addEventListener("change",event=>{
-  const check=event.target;
-  if(check.matches("[data-addon-category]")){
-    const quantity=check.closest(".catalog-item")?.querySelector("[data-addon-qty]");
-    if(quantity)quantity.disabled=!check.checked;
+function colourHex(name){
+  const map={"Pink":"#eaa0b8","Red":"#d94b63","White":"#fff8f4","Yellow":"#f3cf54","Purple":"#b69acb","Blue":"#9fc6e7","Peach":"#efb397","Mixed colours":"#d8a2bc","Pastel pink":"#edbfd0","Pastel Pink":"#edbfd0","Hot Pink":"#ed77a0","Lavender":"#c8b0df","Cream":"#f0dfc7","Baby Blue":"#b9d7ec","Black":"#55505a","Gold":"#d8b45b","White":"#fff8f4"};
+  return map[name]||"#edbfd0";
+}
+function updateFlowerRecommendation(){
+  const box=$("flower-recommendation");if(!box)return;
+  const selected=selectedPipeFlowers();const ids=selected.map(item=>item.id);const lily=selected.find(item=>item.id==="pipe-lily");const sunflower=selected.find(item=>item.id==="pipe-sunflower");const tulip=selected.find(item=>item.id==="pipe-tulip");
+  if(lily&&sunflower&&!tulip){box.hidden=false;box.innerHTML='<strong>🌷 A little styling tip:</strong> Lily and sunflower make a cheerful combination. Tulips would complement them beautifully too!<br><button type="button" id="add-recommended-tulip">+ Add 1 tulip</button>';return;}
+  if(lily&&sunflower&&tulip){box.hidden=false;box.innerHTML='<strong>Lovely combination! ♡</strong> Lilies, sunflowers and tulips look beautiful together.';return;}
+  if(selected.length>=2){box.hidden=false;box.innerHTML='<strong>Pretty mix! ♡</strong> Your selected flower types can make a lovely mixed arrangement. Try choosing colours that complement each other.';return;}
+  box.hidden=true;box.innerHTML="";
+}
+function updateCustomPrice(){
+  if(!selectedBase())return;
+  $("estimated-price").textContent=calculateCustomPrice().toFixed(0);
+  updateFlowerRecommendation();
+  renderGiftPreview();
+}
+function renderGiftPreview(){
+  const panel=$("preview-art");const summary=$("preview-summary");if(!panel||!summary)return;
+  const base=selectedBase();if(!base){panel.innerHTML='<span style="font-size:48px">🎁</span>';summary.innerHTML="";return;}
+  const flowers=selectedPipeFlowers();const ribbonRoses=selectedRibbonRoses();const snacks=selectedCatalogue("snacks");const chocolates=selectedCatalogue("chocolates");const beauty=selectedBeauty();
+  const colour=base==="bouquet"?$("bouquet-wrap-colour").value:$("hamper-theme").value;
+  const wrapHex=colourHex(colour);
+  const flowerEmojis=flowers.flatMap(item=>Array(Math.min(4,item.quantity)).fill(item.emoji||"🌸"));
+  ribbonRoses.forEach(item=>{for(let i=0;i<Math.min(3,item.quantity);i++)flowerEmojis.push("🌹");});
+  const visibleFlowers=(flowerEmojis.length?flowerEmojis:["🌸","🌷","🌼"]).slice(0,12);
+  const extraEmojis=[...snacks.map(item=>item.emoji||"🍿"),...chocolates.map(item=>item.emoji||"🍫"),...beauty.map(item=>item.category==="skincare"?"🧴":"💄")];
+  const icons=extraEmojis.length?extraEmojis.slice(0,8).join(" "):"🎀 ✨";
+  if(base==="bouquet"){
+    panel.innerHTML=`<div class="preview-bouquet"><div class="preview-blooms">${visibleFlowers.map((emoji,index)=>`<span class="preview-flower" style="color:${wrapHex};transform:rotate(${(index%5-2)*7}deg)">${safe(emoji)}</span>`).join("")}</div><div class="preview-wrap" style="--wrap-color:${wrapHex}"></div></div>`;
+  }else{
+    panel.innerHTML=`<div class="preview-hamper"><div class="preview-hamper-top">${icons}</div><div class="preview-hamper-box" style="--wrap-color:${wrapHex}">${visibleFlowers.slice(0,4).join(" ")}</div></div>`;
   }
-  if(check.matches("[data-pipe-flower]")){
-    const controls=check.closest(".catalog-item");
-    controls?.querySelectorAll("[data-pipe-colour], [data-pipe-qty]").forEach(input=>input.disabled=!check.checked);
-  }
-  if(check.id==="ribbon-added"){
-    $("ribbon-colour-wrap").hidden=!check.checked;
-    $("ribbon-colour").disabled=!check.checked;
-  }
-  updateCustomPrice();
+  const chips=[];
+  chips.push(base==="bouquet"?"Bouquet":"Hamper");
+  if(base==="bouquet")chips.push(`Wrapping: ${$("bouquet-wrap-colour").value}`);else chips.push(`Theme: ${$("hamper-theme").value}`);
+  flowers.forEach(item=>chips.push(`${item.name} × ${item.quantity} · ${item.colour}`));
+  ribbonRoses.forEach(item=>chips.push(`Ribbon rose × ${item.quantity} · ${item.colour}`));
+  snacks.forEach(item=>chips.push(`${item.name} × ${item.quantity}`));
+  chocolates.forEach(item=>chips.push(`${item.name} × ${item.quantity}`));
+  beauty.forEach(item=>chips.push(`${item.name} × ${item.quantity}`));
+  const delivery=selectedDelivery();chips.push(delivery.mode==="urgent"?"Urgent delivery requested":`Delivery date: ${delivery.date}`);
+  summary.innerHTML=chips.map(chip=>`<span class="preview-chip">${safe(chip)}</span>`).join("");
+}
+function refreshBuilder(){updateCustomPrice();updateFlowerRecommendation();renderGiftPreview();}
+$("custom-form").addEventListener("input",event=>{
+  if(event.target.matches("[data-beauty-check]")){const qty=document.querySelector(`[data-beauty-qty="${CSS.escape(event.target.dataset.beautyCheck)}"]`);if(qty)qty.disabled=!event.target.checked;}
+  if(event.target.matches("[data-addon-category]")){const qty=event.target.closest(".catalog-item")?.querySelector("[data-addon-qty]");if(qty)qty.disabled=!event.target.checked;}
+  if(event.target.matches("[data-pipe-flower]")){const card=event.target.closest(".catalog-item");card?.querySelectorAll("[data-pipe-colour],[data-pipe-qty]").forEach(el=>el.disabled=!event.target.checked);}
+  if(event.target.id==="ribbon-rose-added"){ $("ribbon-rose-colour").disabled=!event.target.checked;$("ribbon-rose-qty").disabled=!event.target.checked; }
+  refreshBuilder();
 });
-$("addons-step").addEventListener("input",updateCustomPrice);
-$("beauty-step").addEventListener("input",updateCustomPrice);
+$("custom-form").addEventListener("change",event=>{
+  if(event.target.matches("[data-beauty-check]")){const qty=document.querySelector(`[data-beauty-qty="${CSS.escape(event.target.dataset.beautyCheck)}"]`);if(qty)qty.disabled=!event.target.checked;}
+  if(event.target.matches("[data-addon-category]")){const qty=event.target.closest(".catalog-item")?.querySelector("[data-addon-qty]");if(qty)qty.disabled=!event.target.checked;}
+  if(event.target.matches("[data-pipe-flower]")){const card=event.target.closest(".catalog-item");card?.querySelectorAll("[data-pipe-colour],[data-pipe-qty]").forEach(el=>el.disabled=!event.target.checked);}
+  if(event.target.id==="ribbon-rose-added"){$("ribbon-rose-colour").disabled=!event.target.checked;$("ribbon-rose-qty").disabled=!event.target.checked;}
+  refreshBuilder();
+});
+$("custom-form").addEventListener("click",event=>{
+  if(event.target.id==="add-recommended-tulip"){
+    const check=document.querySelector('[data-pipe-flower][data-item-id="pipe-tulip"]');
+    if(check){check.checked=true;const card=check.closest(".catalog-item");const qty=card?.querySelector("[data-pipe-qty]");const colour=card?.querySelector("[data-pipe-colour]");if(qty){qty.disabled=false;qty.value=1;}if(colour){colour.disabled=false;colour.value="Pink";}refreshBuilder();}
+  }
+});
+$("addons-step").addEventListener("change",refreshBuilder);
+$("beauty-step").addEventListener("change",refreshBuilder);
 function resetCustomForm(){
   $("custom-form").reset();
-  document.querySelectorAll("[data-beauty-check]").forEach(el=>el.checked=false);
-  document.querySelectorAll("[data-addon-category]").forEach(check=>{
-    check.checked=false;
-    const quantity=check.closest(".catalog-item")?.querySelector("[data-addon-qty]");
-    if(quantity){quantity.value=1;quantity.disabled=true;}
-  });
-  document.querySelectorAll("[data-pipe-flower]").forEach(check=>{
-    check.checked=false;
-    const controls=check.closest(".catalog-item");
-    controls?.querySelectorAll("[data-pipe-colour], [data-pipe-qty]").forEach(input=>input.disabled=true);
-    const qtyInput=controls?.querySelector("[data-pipe-qty]");if(qtyInput)qtyInput.value=1;
-  });
-  $("ribbon-added").checked=false;
-  $("ribbon-colour-wrap").hidden=true;
-  $("ribbon-colour").disabled=true;
+  setMinimumDeliveryDate();
+  updateDeliveryUI();
+  renderAllCatalogues();
   setCustomSections();
 }
 $("custom-form").addEventListener("submit",event=>{
-  event.preventDefault();const base=selectedBase();if(!base){alert("Please choose a bouquet or hamper first.");return}
+  event.preventDefault();const base=selectedBase();if(!base){alert("Please choose a bouquet or hamper first.");return;}
+  const delivery=selectedDelivery();if(delivery.mode==="scheduled"&&!$("delivery-date").value){alert("Please choose your expected delivery date.");$("delivery-date").focus();return;}
   const details=[];
+  details.push(delivery.mode==="urgent"?"Delivery: Urgent order requested (availability and timing to be confirmed)":`Expected delivery date: ${delivery.date}`);
   if(base==="bouquet"){
-    details.push(`${Math.max(1,Math.min(50,Number($("flower-count").value)||1))} bouquet flowers`);
-    details.push(`Flower colour: ${$("flower-colour").value}`);
     details.push(`Wrapping paper: ${$("bouquet-wrap-colour").value}`);
     details.push(`Wrapping style: ${$("bouquet-wrap-style").value}`);
-  }else{details.push(`Hamper size: ${$("hamper-size").value}`);details.push(`Theme: ${$("hamper-theme").value}`)}
-
-  const snacks=selectedCatalogue("snacks");
-  const chocolates=selectedCatalogue("chocolates");
-  const pipeFlowers=selectedPipeFlowers();
-  const ribbon=selectedRibbon();
+  }else{details.push(`Hamper size: ${$("hamper-size").value}`);details.push(`Theme: ${$("hamper-theme").value}`);}
+  const snacks=selectedCatalogue("snacks");const chocolates=selectedCatalogue("chocolates");const pipeFlowers=selectedPipeFlowers();const ribbonRoses=selectedRibbonRoses();
   snacks.forEach(item=>details.push(`Snack: ${item.name} × ${item.quantity} (₹${item.price} each)`));
   chocolates.forEach(item=>details.push(`Chocolate: ${item.name} × ${item.quantity} (₹${item.price} each)`));
   pipeFlowers.forEach(item=>details.push(`Pipe-cleaner ${item.name} × ${item.quantity}, colour: ${item.colour} (₹${item.price} each)`));
-  if(ribbon)details.push(`Ribbon colour: ${ribbon.colour} (₹${ribbon.price})`);
-
-  const beauty=selectedBeauty();beauty.forEach(item=>details.push(`${item.name} × ${item.quantity}`));
+  ribbonRoses.forEach(item=>details.push(`Ribbon rose flower: ${item.colour} × ${item.quantity} (₹${item.price} each)`));
+  const beauty=selectedBeauty();beauty.forEach(item=>details.push(`${item.name} × ${item.quantity} (₹${item.price} each)`));
   const additional=$("additional-items").value.trim();const message=$("personal-message").value.trim();const instructions=$("gift-instructions").value.trim();
   if(additional)details.push(`Additional items requested: ${additional}`);if(message)details.push(`Personal message: ${message}`);if(instructions)details.push(`Special instructions: ${instructions}`);
-  const item={lineId:makeId(),kind:"custom",name:base==="bouquet"?"Custom Bouquet":"Custom Hamper",price:calculateCustomPrice(),quantity:1,details,needsQuote:Boolean(additional||instructions),base,options:{flowerColour:base==="bouquet"?$("flower-colour").value:null,wrapColour:base==="bouquet"?$("bouquet-wrap-colour").value:null,wrapStyle:base==="bouquet"?$("bouquet-wrap-style").value:null,hamperSize:base==="hamper"?$("hamper-size").value:null,hamperTheme:base==="hamper"?$("hamper-theme").value:null},addons:{snacks,chocolates,pipeFlowers,ribbon},beauty};
+  const item={lineId:makeId(),kind:"custom",name:base==="bouquet"?"Custom Bouquet":"Custom Hamper",price:calculateCustomPrice(),quantity:1,details,needsQuote:Boolean(additional||instructions||delivery.mode==="urgent"),base,delivery,options:{wrapColour:base==="bouquet"?$("bouquet-wrap-colour").value:null,wrapStyle:base==="bouquet"?$("bouquet-wrap-style").value:null,hamperSize:base==="hamper"?$("hamper-size").value:null,hamperTheme:base==="hamper"?$("hamper-theme").value:null},addons:{snacks,chocolates,pipeFlowers,ribbonRoses},beauty};
   cart.push(item);updateCart();resetCustomForm();showCart();
 });
 
@@ -507,7 +628,8 @@ document.querySelectorAll("[data-back-collection]").forEach(button=>button.addEv
 $("explore").addEventListener("click",()=>$ ("categories").scrollIntoView({behavior:"smooth"}));
 document.querySelectorAll("[data-back-cart]").forEach(button=>button.addEventListener("click",()=>{showScreen("home-screen");showCart()}));
 
-renderSelectableCatalogue("snacks","snacks-list");renderSelectableCatalogue("chocolates","chocolates-list");renderPipeFlowers();renderBeautyList("skincare");renderBeautyList("makeup");updateCart();
+setMinimumDeliveryDate();renderAllCatalogues();updateDeliveryUI();updateCart();
 </script>
 </body>
 </html>
+
