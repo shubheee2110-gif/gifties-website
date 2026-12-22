@@ -43,6 +43,10 @@ nav button:hover{color:var(--rose-dark)}
 footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--dark)}footer .footer-logo{font:27px Georgia,serif;margin-bottom:8px}footer p{font-size:13px;margin:6px}footer a{color:var(--dark)}
 
 .delivery-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.nykaa-info{background:#fff4f8;border:1px solid #edcbd8;border-radius:12px;padding:14px 15px;color:var(--dark);font-size:13px;line-height:1.6;margin:12px 0 16px}
+.nykaa-link{display:inline-block;margin:8px 0 0 22px;color:#a34d70;font-size:12px;font-weight:700;text-decoration:underline}
+.nykaa-source{display:block;color:var(--muted);font-size:11px;margin:3px 0 0 22px}
+
 .delivery-choice{display:flex;align-items:flex-start;gap:9px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff9fb;cursor:pointer}
 .delivery-choice input{width:auto;margin-top:3px;accent-color:var(--rose)}
 .urgent-note{background:#fff2dc;border:1px solid #f0d6a8;color:#765321;padding:13px 15px;border-radius:11px;font-size:13px;line-height:1.55;margin-top:12px}
@@ -179,8 +183,12 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
       </div>
 
       <div id="beauty-step" class="step" hidden>
-        <h3>06. Skincare & Makeup</h3>
-        <p class="muted">Choose from the items currently listed in the Gifties catalogue.</p>
+        <h3>06. Skincare & Makeup ♡</h3>
+        <div class="nykaa-info">
+          <strong>Nykaa-only beauty picks</strong><br>
+          We use skincare and makeup items listed on Nykaa. After you request a gift, we first check the product's current price, stock and Nykaa delivery estimate, then order it, prepare your bouquet or hamper, and dispatch the finished gift. These items are <strong>not available for urgent orders</strong>.
+          <p class="note" style="margin-top:7px">Product prices and availability can change. Your final price and delivery date will be confirmed before payment.</p>
+        </div>
         <div class="catalog-group"><h4>Skincare</h4><div id="skincare-list" class="catalog-grid"></div></div>
         <div class="catalog-group"><h4>Makeup</h4><div id="makeup-list" class="catalog-grid"></div></div>
       </div>
@@ -238,7 +246,7 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
     <div class="cart-head"><h2>Your Gift Bag ♡</h2><button class="close" id="close-cart" aria-label="Close cart">×</button></div>
     <div id="cart-items"></div>
     <div class="cart-total">Estimated total: ₹<span id="cart-total">0</span></div>
-    <p class="note">Custom requests may require a quote. Final prices and delivery charges must be confirmed before payment.</p>
+    <p class="note">Custom requests may require a quote. Nykaa skincare/makeup items are scheduled-only and require stock, price and delivery-time confirmation. Final prices and delivery charges must be confirmed before payment.</p>
     <button class="primary" id="checkout-button" style="width:100%;margin-top:16px">Continue to Checkout</button>
   </div>
 </div>
@@ -261,11 +269,23 @@ const PRODUCTS = [
   {id:"card-03",category:"cards",name:"Mini Note Card",description:"A small card for a thoughtful note.",price:99,emoji:"💟",image:""}
 ];
 
-// Add your own skincare and makeup products here when you are ready.
-// Example: {id:"skin-01", name:"Lip Balm", price:120}
+// NYKAA-ONLY BEAUTY CATALOGUE
+// Add only products that you have personally checked on Nykaa.
+// A product is shown only when all of these are true:
+//   source: "Nykaa"
+//   availableOnNykaa: true
+//   nykaaUrl: a product page URL on www.nykaa.com or nykaa.com
+// urgentAvailable is deliberately false: Nykaa items are NEVER shown for urgent orders.
+// Recheck current price, stock and Nykaa delivery estimate before confirming each order.
 const BEAUTY_PRODUCTS = {
-  skincare: [],
-  makeup: []
+  skincare: [
+    // Example format (replace with a real Nykaa listing you have checked):
+    // {id:"skin-01",name:"Product name",brand:"Brand",size:"50 ml",price:199,source:"Nykaa",nykaaUrl:"https://www.nykaa.com/...",availableOnNykaa:true,urgentAvailable:false,image:""}
+  ],
+  makeup: [
+    // Example format (replace with a real Nykaa listing you have checked):
+    // {id:"makeup-01",name:"Product name",brand:"Brand",shade:"Shade name",price:299,source:"Nykaa",nykaaUrl:"https://www.nykaa.com/...",availableOnNykaa:true,urgentAvailable:false,image:""}
+  ]
 };
 
 // Sample custom-builder prices. Replace these with your real costs before launch.
@@ -382,8 +402,20 @@ function setCustomSections(){
 }
 document.querySelectorAll('input[name="base"]').forEach(input=>input.addEventListener("change",setCustomSections));
 
+function isNykaaProduct(item){
+  const url=String(item?.nykaaUrl||"").trim();
+  const validNykaaUrl=/^https:\/\/(www\.)?nykaa\.com\//i.test(url);
+  return item?.source==="Nykaa" && item?.availableOnNykaa===true && validNykaaUrl;
+}
 function catalogueItems(category){
-  const items=category==="skincare"||category==="makeup"?(BEAUTY_PRODUCTS[category]||[]):(ADDON_CATALOG[category]||[]);
+  const isBeauty=category==="skincare"||category==="makeup";
+  const items=isBeauty?(BEAUTY_PRODUCTS[category]||[]):(ADDON_CATALOG[category]||[]);
+  // Nykaa skincare/makeup are intentionally excluded from every urgent order,
+  // even if an item is accidentally marked urgentAvailable:true in the catalogue.
+  if(isBeauty){
+    if(isUrgent())return [];
+    return items.filter(item=>isNykaaProduct(item));
+  }
   return isUrgent()?items.filter(item=>item.urgentAvailable===true):items;
 }
 function captureCatalogueSelections(){
@@ -437,14 +469,32 @@ function updateDeliveryUI(){
 }
 document.querySelectorAll('input[name="delivery-mode"]').forEach(input=>input.addEventListener("change",()=>{
   const state=captureCatalogueSelections();
+  if(input.value==="urgent" && Object.keys(state.beauty).length){
+    const scheduled=document.querySelector('input[name="delivery-mode"][value="scheduled"]');
+    if(scheduled)scheduled.checked=true;
+    alert("Nykaa skincare and makeup need to be ordered before we prepare your gift, so they cannot be included in urgent orders. Remove the Nykaa items first if you want to switch to urgent delivery.");
+    return;
+  }
   updateDeliveryUI();
   renderAllCatalogues(state);
 }));
 
 function renderBeautyList(category){
-  const target=$(category+"-list");const items=catalogueItems(category);
-  if(!items.length){target.innerHTML='<p class="note">No '+category+' products are currently listed'+(isUrgent()? ' for urgent delivery':'')+'. More items may be added later.</p>';return}
-  target.innerHTML=items.map(item=>`<div class="catalog-item"><label><input type="checkbox" data-beauty-check="${safe(item.id)}"> ${safe(item.name)}</label><small>₹${Number(item.price)}${isUrgent()?' <span class="urgent-tag">Urgent available</span>':''}</small><div class="addon-controls"><label>Qty <input type="number" min="1" max="10" value="1" data-beauty-qty="${safe(item.id)}" disabled></label></div></div>`).join("");
+  const target=$(category+"-list");
+  if(isUrgent()){
+    target.innerHTML='<p class="note">Nykaa '+category+' items are not available for urgent orders. Choose a scheduled delivery date to include these products. We will check the current Nykaa stock, price and delivery estimate before confirming your gift.</p>';
+    return;
+  }
+  const items=catalogueItems(category);
+  if(!items.length){
+    target.innerHTML='<p class="note">No verified Nykaa '+category+' products have been added to the Gifties catalogue yet. Products will appear here after they are added and checked on Nykaa.</p>';
+    return;
+  }
+  target.innerHTML=items.map(item=>{
+    const extra=[item.brand,item.size,item.shade].filter(Boolean).map(safe).join(' · ');
+    const image=item.image?`<img src="${safe(item.image)}" alt="${safe(item.name)}" style="width:54px;height:54px;object-fit:contain;float:right;border-radius:7px" onerror="this.remove()">`:'';
+    return `<div class="catalog-item">${image}<label><input type="checkbox" data-beauty-check="${safe(item.id)}"> ${safe(item.name)}</label>${extra?`<small>${extra}</small>`:''}<small>₹${Number(item.price)} · Nykaa listing (price to be rechecked)</small><span class="nykaa-source">Source: Nykaa</span><a class="nykaa-link" href="${safe(item.nykaaUrl)}" target="_blank" rel="noopener noreferrer">View on Nykaa ↗</a><div class="addon-controls"><label>Qty <input type="number" min="1" max="10" value="1" data-beauty-qty="${safe(item.id)}" disabled></label></div></div>`;
+  }).join("");
 }
 function selectedBeauty(){
   const selected=[];
@@ -594,10 +644,11 @@ $("custom-form").addEventListener("submit",event=>{
   chocolates.forEach(item=>details.push(`Chocolate: ${item.name} × ${item.quantity} (₹${item.price} each)`));
   pipeFlowers.forEach(item=>details.push(`Pipe-cleaner ${item.name} × ${item.quantity}, colour: ${item.colour} (₹${item.price} each)`));
   ribbonRoses.forEach(item=>details.push(`Ribbon rose flower: ${item.colour} × ${item.quantity} (₹${item.price} each)`));
-  const beauty=selectedBeauty();beauty.forEach(item=>details.push(`${item.name} × ${item.quantity} (₹${item.price} each)`));
+  const beauty=selectedBeauty();beauty.forEach(item=>details.push(`Nykaa ${item.category}: ${item.name} × ${item.quantity} (listed estimate ₹${item.price} each; price and stock to be rechecked before confirmation)`));
+  if(beauty.length)details.push("Nykaa beauty items: scheduled orders only. Gift preparation starts after the items are ordered/received; delivery date must be reconfirmed.");
   const additional=$("additional-items").value.trim();const message=$("personal-message").value.trim();const instructions=$("gift-instructions").value.trim();
   if(additional)details.push(`Additional items requested: ${additional}`);if(message)details.push(`Personal message: ${message}`);if(instructions)details.push(`Special instructions: ${instructions}`);
-  const item={lineId:makeId(),kind:"custom",name:base==="bouquet"?"Custom Bouquet":"Custom Hamper",price:calculateCustomPrice(),quantity:1,details,needsQuote:Boolean(additional||instructions||delivery.mode==="urgent"),base,delivery,options:{wrapColour:base==="bouquet"?$("bouquet-wrap-colour").value:null,wrapStyle:base==="bouquet"?$("bouquet-wrap-style").value:null,hamperSize:base==="hamper"?$("hamper-size").value:null,hamperTheme:base==="hamper"?$("hamper-theme").value:null},addons:{snacks,chocolates,pipeFlowers,ribbonRoses},beauty};
+  const item={lineId:makeId(),kind:"custom",name:base==="bouquet"?"Custom Bouquet":"Custom Hamper",price:calculateCustomPrice(),quantity:1,details,needsQuote:Boolean(additional||instructions||delivery.mode==="urgent"||beauty.length),base,delivery,options:{wrapColour:base==="bouquet"?$("bouquet-wrap-colour").value:null,wrapStyle:base==="bouquet"?$("bouquet-wrap-style").value:null,hamperSize:base==="hamper"?$("hamper-size").value:null,hamperTheme:base==="hamper"?$("hamper-theme").value:null},addons:{snacks,chocolates,pipeFlowers,ribbonRoses},beauty};
   cart.push(item);updateCart();resetCustomForm();showCart();
 });
 
@@ -632,4 +683,5 @@ setMinimumDeliveryDate();renderAllCatalogues();updateDeliveryUI();updateCart();
 </script>
 </body>
 </html>
+
 
