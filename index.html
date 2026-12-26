@@ -42,6 +42,23 @@ nav button:hover{color:var(--rose-dark)}
 .checkout-box{max-width:650px;margin:0 auto;background:white;padding:25px;border:1px solid var(--border);border-radius:17px;text-align:center}.checkout-box h2{font:26px Georgia,serif;color:var(--dark);margin-bottom:12px}.status{display:inline-block;padding:6px 12px;border-radius:20px;background:#fff0d9;color:#805b24;font-size:12px;font-weight:700;margin:12px 0}.empty{text-align:center;background:white;padding:40px;border:1px dashed var(--border);border-radius:15px;color:var(--muted)}
 footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--dark)}footer .footer-logo{font:27px Georgia,serif;margin-bottom:8px}footer p{font-size:13px;margin:6px}footer a{color:var(--dark)}
 
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.85fr);gap:20px;align-items:start}
+.checkout-form,.checkout-summary,.order-result{background:#fff;border:1px solid var(--border);border-radius:17px;padding:22px;box-shadow:0 4px 13px #efd8e055}
+.checkout-section{padding:4px 0 20px;margin-bottom:18px;border-bottom:1px solid #f2e2e8}
+.checkout-section h2,.checkout-summary h2,.order-result h2{font:23px Georgia,serif;color:var(--dark);margin-bottom:14px}
+.delivery-quote,.payment-pending{background:#fff4f8;border:1px solid var(--border);border-radius:11px;padding:13px;color:var(--dark);font-size:13px;line-height:1.6;margin-top:12px}
+.payment-pending{background:#fff7e9;border-color:#efdfbd}
+.checkout-summary{position:sticky;top:95px}
+.checkout-line{padding:11px 0;border-bottom:1px solid #f2e2e8;font-size:13px}
+.checkout-line strong{display:block;color:var(--dark);margin-bottom:4px}
+.checkout-line p{color:var(--muted);font-size:12px;margin:3px 0}
+.summary-total{display:flex;justify-content:space-between;gap:12px;padding:13px 0;color:var(--dark)}
+.order-result{margin:22px auto 0;max-width:850px}
+.order-result textarea{width:100%;margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text);background:#fffafd;resize:vertical}
+@media(max-width:850px){.checkout-layout{grid-template-columns:1fr}.checkout-summary{position:static}}
+@media(max-width:600px){.checkout-form,.checkout-summary,.order-result{padding:16px}.delivery-options,.two-col{grid-template-columns:1fr}}
+
+
 .delivery-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 
 .delivery-choice{display:flex;align-items:flex-start;gap:9px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff9fb;cursor:pointer}
@@ -204,17 +221,74 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
     </form>
   </section>
 
-  <!-- CHECKOUT PREVIEW -->
+  <!-- DELIVERY DETAILS + ORDER REQUEST CHECKOUT -->
   <section id="checkout-screen" class="screen page-wrap" hidden>
     <button class="back" type="button" data-back-cart>← Back to cart</button>
-    <div class="checkout-box">
-      <h2>Checkout ♡</h2>
-      <p>Your cart and estimated totals are ready. The secure order service and payment gateway have not been connected yet.</p>
-      <div class="status">Payment setup pending</div>
-      <p class="note">This website is currently a storefront preview. It does not submit orders, collect payment details, or verify payments. Please don't accept paid orders through this checkout yet.</p>
-      <div class="cart-total">Estimated cart total: ₹<span id="checkout-total">0</span></div>
-      <button class="primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Online payment coming after secure setup</button>
+    <div class="page-title"><h1>Delivery & Checkout ♡</h1><p>Tell us where to send your Gifties order.</p></div>
+    <div class="checkout-layout">
+      <form id="delivery-form" class="checkout-form">
+        <section class="checkout-section">
+          <h2>01. Your contact details</h2>
+          <div class="two-col">
+            <div class="field"><label for="customer-name">Full name *</label><input id="customer-name" name="customerName" autocomplete="name" required maxlength="80" placeholder="Name of recipient / customer"></div>
+            <div class="field"><label for="customer-phone">Mobile number *</label><input id="customer-phone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit Indian mobile number"></div>
+          </div>
+          <div class="field"><label for="customer-email">Email (optional)</label><input id="customer-email" name="customerEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        </section>
+
+        <section class="checkout-section">
+          <h2>02. Delivery address</h2>
+          <div class="field"><label for="address-line">House / flat, street and area *</label><textarea id="address-line" name="address" autocomplete="street-address" required maxlength="250" placeholder="House number, street, locality"></textarea></div>
+          <div class="two-col">
+            <div class="field"><label for="address-landmark">Landmark (optional)</label><input id="address-landmark" name="landmark" placeholder="Near ..."></div>
+            <div class="field"><label for="address-pincode">PIN code *</label><input id="address-pincode" name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN code"></div>
+          </div>
+          <div class="two-col">
+            <div class="field"><label for="address-city">City *</label><input id="address-city" name="city" autocomplete="address-level2" required></div>
+            <div class="field"><label for="address-state">State *</label><input id="address-state" name="state" autocomplete="address-level1" required></div>
+          </div>
+        </section>
+
+        <section class="checkout-section">
+          <h2>03. Delivery preference</h2>
+          <div class="delivery-options">
+            <label class="delivery-choice"><input type="radio" name="shipping-method" value="courier" checked><span><strong>Courier delivery</strong><br><small>Pickup from the Gifties dispatch address and ship to the destination, subject to courier serviceability.</small></span></label>
+            <label class="delivery-choice"><input type="radio" name="shipping-method" value="local"><span><strong>Local delivery / handoff</strong><br><small>Only where local delivery can be arranged.</small></span></label>
+          </div>
+          <div class="field"><label for="final-delivery-date">Preferred delivery date *</label><input type="date" id="final-delivery-date" required><p class="note">This is a requested date, not a guaranteed courier delivery date. Gifties will confirm availability and the delivery estimate before accepting the order.</p></div>
+          <div class="field"><label for="delivery-notes">Delivery notes (optional)</label><textarea id="delivery-notes" placeholder="Preferred delivery time, recipient instructions, etc."></textarea></div>
+          <div class="delivery-quote"><strong>Delivery charge: To be confirmed</strong><br><span>Courier cost depends on destination PIN code, parcel size/weight and service availability. No shipping fee has been guessed or added.</span></div>
+        </section>
+
+        <section class="checkout-section">
+          <h2>04. Payment</h2>
+          <div class="payment-pending"><strong>Online payment setup is pending.</strong><br>After the order details, product availability and delivery charge are confirmed, Gifties can share a secure payment link. This website does not collect card, UPI PIN or bank credentials.</div>
+          <p class="note" style="margin-top:10px">A real payment gateway must be connected through a secure backend and an account managed by a parent or guardian. Never put secret keys or banking credentials in this public GitHub website.</p>
+        </section>
+
+        <button class="primary builder-submit" type="submit">Prepare my order request ♡</button>
+        <p class="note" style="margin-top:10px">This creates a copyable order summary only. It does not send the order, book a courier, or take payment yet.</p>
+      </form>
+
+      <aside class="checkout-summary">
+        <h2>Your order summary ♡</h2>
+        <div id="checkout-items"></div>
+        <div class="summary-total"><span>Items subtotal</span><strong>₹<span id="checkout-total">0</span></strong></div>
+        <div class="summary-total"><span>Delivery</span><strong>To be confirmed</strong></div>
+        <p class="note">Final payable amount = confirmed items total + confirmed delivery charge. Custom requests may change the quote.</p>
+      </aside>
     </div>
+
+    <section id="order-request-result" class="order-result" hidden>
+      <h2>Your order request is ready ♡</h2>
+      <p class="note">Copy this summary and send it to Gifties through your verified business contact channel. The address and phone number are included so Gifties can confirm delivery. This page does not transmit or store the request on a server.</p>
+      <textarea id="order-request-text" readonly rows="15" aria-label="Order request summary"></textarea>
+      <div class="product-actions" style="margin-top:12px">
+        <button class="primary" type="button" id="copy-order-request">Copy order request</button>
+        <button class="small-btn" type="button" id="download-order-request">Download request</button>
+      </div>
+      <p id="copy-order-status" class="note" aria-live="polite" style="margin-top:8px"></p>
+    </section>
   </section>
 </main>
 
@@ -232,7 +306,7 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
     <div class="cart-head"><h2>Your Gift Bag ♡</h2><button class="close" id="close-cart" aria-label="Close cart">×</button></div>
     <div id="cart-items"></div>
     <div class="cart-total">Estimated total: ₹<span id="cart-total">0</span></div>
-    <p class="note">Custom requests may require a quote. Final prices and delivery charges must be confirmed before payment.</p>
+    <p class="note">Custom requests may require a quote. Delivery charges and serviceability are confirmed after the destination PIN code and parcel details are checked.</p>
     <button class="primary" id="checkout-button" style="width:100%;margin-top:16px">Continue to Checkout</button>
   </div>
 </div>
@@ -574,7 +648,74 @@ function showCart(){$("cart-panel").classList.add("open");$("cart-panel").setAtt
 function closeCart(){$("cart-panel").classList.remove("open");$("cart-panel").setAttribute("aria-hidden","true")}
 $("open-cart").addEventListener("click",showCart);$("close-cart").addEventListener("click",closeCart);
 $("cart-panel").addEventListener("click",event=>{if(event.target===$("cart-panel"))closeCart()});
-$("checkout-button").addEventListener("click",()=>{if(!cart.length){alert("Your cart is empty.");return}closeCart();showScreen("checkout-screen")});
+function renderCheckoutSummary(){
+  const target=$("checkout-items");
+  const subtotal=cart.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.quantity||1),0);
+  $("checkout-total").textContent=subtotal.toFixed(0);
+  if(!cart.length){target.innerHTML='<div class="empty">Your gift bag is empty ♡</div>';return;}
+  target.innerHTML=cart.map(item=>`<div class="checkout-line"><strong>${safe(item.name)} × ${Number(item.quantity||1)}</strong>${(item.details||[]).map(detail=>`<p>${safe(detail)}</p>`).join("")}<p>Estimated line total: ₹${(Number(item.price||0)*Number(item.quantity||1)).toFixed(0)}</p></div>`).join("");
+}
+function localToday(){const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+$("final-delivery-date").min=localToday();
+$("checkout-button").addEventListener("click",()=>{if(!cart.length){alert("Your cart is empty.");return}closeCart();renderCheckoutSummary();$("order-request-result").hidden=true;showScreen("checkout-screen")});
+let preparedOrderText="";
+$("delivery-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!cart.length){alert("Your cart is empty.");return;}
+  const phone=$("customer-phone").value.trim();
+  const pin=$("address-pincode").value.trim();
+  if(!/^[6-9][0-9]{9}$/.test(phone)){alert("Enter a valid 10-digit Indian mobile number.");$("customer-phone").focus();return;}
+  if(!/^[0-9]{6}$/.test(pin)){alert("Enter a valid 6-digit PIN code.");$("address-pincode").focus();return;}
+  if($("final-delivery-date").value<localToday()){alert("Choose today or a future delivery date.");$("final-delivery-date").focus();return;}
+  const method=document.querySelector('input[name="shipping-method"]:checked')?.value||"courier";
+  const subtotal=cart.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.quantity||1),0);
+  const lines=[];
+  lines.push("GIFTIES.0 — ORDER REQUEST");
+  lines.push("Status: REQUEST ONLY — NOT YET ACCEPTED OR PAID");
+  lines.push("");
+  lines.push("CUSTOMER");
+  lines.push("Name: "+$("customer-name").value.trim());
+  lines.push("Phone: "+phone);
+  if($("customer-email").value.trim())lines.push("Email: "+$("customer-email").value.trim());
+  lines.push("");
+  lines.push("DELIVERY ADDRESS");
+  lines.push("Address: "+$("address-line").value.trim());
+  if($("address-landmark").value.trim())lines.push("Landmark: "+$("address-landmark").value.trim());
+  lines.push("PIN code: "+pin);
+  lines.push("City: "+$("address-city").value.trim());
+  lines.push("State: "+$("address-state").value.trim());
+  lines.push("Delivery method: "+(method==="courier"?"Courier pickup and delivery (serviceability to be checked)":"Local delivery / handoff (subject to availability)"));
+  lines.push("Requested delivery date: "+$("final-delivery-date").value);
+  if($("delivery-notes").value.trim())lines.push("Delivery notes: "+$("delivery-notes").value.trim());
+  lines.push("");
+  lines.push("ITEMS");
+  cart.forEach((item,index)=>{
+    lines.push(`${index+1}. ${item.name} × ${item.quantity} — ₹${(Number(item.price||0)*Number(item.quantity||1)).toFixed(0)} (estimated)`);
+    (item.details||[]).forEach(detail=>lines.push("   - "+detail));
+  });
+  lines.push("");
+  lines.push("Items subtotal (estimate): ₹"+subtotal.toFixed(0));
+  lines.push("Delivery charge: TO BE CONFIRMED");
+  lines.push("Final total: TO BE CONFIRMED BY GIFTIES");
+  lines.push("Payment: NOT PAID. Secure payment link to be shared after order, stock and delivery confirmation.");
+  lines.push("");
+  lines.push("Please confirm product availability, delivery serviceability, delivery charge and final payable amount before payment.");
+  preparedOrderText=lines.join("\n");
+  $("order-request-text").value=preparedOrderText;
+  $("order-request-result").hidden=false;
+  $("copy-order-status").textContent="Request prepared. Copy it and send it through Gifties' verified contact channel. No information has been sent automatically.";
+  $("order-request-result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("copy-order-request").addEventListener("click",async()=>{
+  if(!preparedOrderText)return;
+  try{await navigator.clipboard.writeText(preparedOrderText);$("copy-order-status").textContent="Order request copied. Paste it into your message to Gifties.";}
+  catch(error){$("order-request-text").focus();$("order-request-text").select();$("copy-order-status").textContent="Select and copy the text above using Command + C.";}
+});
+$("download-order-request").addEventListener("click",()=>{
+  if(!preparedOrderText)return;
+  const blob=new Blob([preparedOrderText],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="gifties-order-request.txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
 
 // NAVIGATION
 $("home-logo").addEventListener("click",event=>{event.preventDefault();goHome()});
@@ -591,6 +732,9 @@ setMinimumDeliveryDate();renderAllCatalogues();updateDeliveryUI();updateCart();
 </script>
 </body>
 </html>
+
+
+
 
 
 
