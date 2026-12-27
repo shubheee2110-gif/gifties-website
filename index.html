@@ -241,7 +241,7 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
           <div class="field"><label for="address-line">House / flat, street and area *</label><textarea id="address-line" name="address" autocomplete="street-address" required maxlength="250" placeholder="House number, street, locality"></textarea></div>
           <div class="two-col">
             <div class="field"><label for="address-landmark">Landmark (optional)</label><input id="address-landmark" name="landmark" placeholder="Near ..."></div>
-            <div class="field"><label for="address-pincode">PIN code *</label><input id="address-pincode" name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN code"></div>
+            <div class="field"><label for="address-pincode">PIN code *</label><input id="address-pincode" name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="postal-code" placeholder="6-digit PIN code" aria-describedby="pincode-status"><p id="pincode-status" class="note" aria-live="polite" style="margin-top:6px">Enter a 6-digit Indian PIN code to fill city and state automatically.</p></div>
           </div>
           <div class="two-col">
             <div class="field"><label for="address-city">City *</label><input id="address-city" name="city" autocomplete="address-level2" required></div>
@@ -657,6 +657,77 @@ function renderCheckoutSummary(){
 }
 function localToday(){const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 $("final-delivery-date").min=localToday();
+
+// INDIAN PIN-CODE LOOKUP: fills district/city and state from the PIN code.
+// City and state stay editable because a PIN can cover several localities.
+let pinLookupTimer=null;
+let pinLookupRequest=0;
+let lastAutoCity="";
+let lastAutoState="";
+const pinInput=$("address-pincode");
+const pinStatus=$("pincode-status");
+function setPinStatus(message,isError=false){
+  pinStatus.textContent=message;
+  pinStatus.style.color=isError?"#a33d52":"var(--muted)";
+}
+async function lookupIndianPincode(pin){
+  const requestId=++pinLookupRequest;
+  if(!/^[0-9]{6}$/.test(pin)){
+    setPinStatus("Enter a 6-digit Indian PIN code to fill city and state automatically.");
+    return;
+  }
+  setPinStatus("Looking up PIN code…");
+  try{
+    const response=await fetch("https://api.postalpincode.in/pincode/"+encodeURIComponent(pin),{
+      method:"GET",
+      headers:{"Accept":"application/json"},
+      cache:"no-store"
+    });
+    if(!response.ok)throw new Error("PIN lookup service unavailable");
+    const data=await response.json();
+    if(requestId!==pinLookupRequest || pinInput.value.trim()!==pin)return;
+    const record=Array.isArray(data)?data[0]:null;
+    const offices=record&&Array.isArray(record.PostOffice)?record.PostOffice:[];
+    if(!record || record.Status!=="Success" || offices.length===0){
+      setPinStatus("PIN code not found. Check the 6 digits or enter city and state manually.",true);
+      return;
+    }
+    const office=offices[0];
+    const district=office.District||office.Division||"";
+    const state=office.State||"";
+    if(district){
+      const cityField=$("address-city");
+      if(!cityField.value || cityField.value===lastAutoCity){cityField.value=district;}
+      lastAutoCity=district;
+    }
+    if(state){
+      const stateField=$("address-state");
+      if(!stateField.value || stateField.value===lastAutoState){stateField.value=state;}
+      lastAutoState=state;
+    }
+    const localityNames=[...new Set(offices.map(item=>item.Name).filter(Boolean))];
+    const localityNote=localityNames.length
+      ? " Localities include: "+localityNames.slice(0,4).join(", ")+(localityNames.length>4?" and more.":".")
+      : "";
+    setPinStatus("PIN found: "+(district?district+", ":"")+state+". Please check the locality in your address."+localityNote);
+  }catch(error){
+    if(requestId!==pinLookupRequest)return;
+    setPinStatus("Could not look up this PIN right now. Check your internet connection, or enter city and state manually.",true);
+  }
+}
+pinInput.addEventListener("input",()=>{
+  const pin=pinInput.value.replace(/\D/g,"").slice(0,6);
+  if(pinInput.value!==pin)pinInput.value=pin;
+  clearTimeout(pinLookupTimer);
+  if(pin.length<6){
+    pinLookupRequest++;
+    setPinStatus(pin.length?"Enter all 6 digits to look up the address.":"Enter a 6-digit Indian PIN code to fill city and state automatically.");
+    return;
+  }
+  pinLookupTimer=setTimeout(()=>lookupIndianPincode(pin),350);
+});
+pinInput.addEventListener("paste",()=>setTimeout(()=>pinInput.dispatchEvent(new Event("input")),0));
+
 $("checkout-button").addEventListener("click",()=>{if(!cart.length){alert("Your cart is empty.");return}closeCart();renderCheckoutSummary();$("order-request-result").hidden=true;showScreen("checkout-screen")});
 let preparedOrderText="";
 $("delivery-form").addEventListener("submit",event=>{
@@ -732,6 +803,9 @@ setMinimumDeliveryDate();renderAllCatalogues();updateDeliveryUI();updateCart();
 </script>
 </body>
 </html>
+
+
+
 
 
 
