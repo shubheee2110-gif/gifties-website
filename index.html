@@ -267,7 +267,7 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
         </section>
 
         <button class="primary builder-submit" type="submit">Prepare my order request ♡</button>
-        <p class="note" style="margin-top:10px">This creates a copyable order summary only. It does not send the order, book a courier, or take payment yet.</p>
+        <p class="note" style="margin-top:10px">This creates a copyable order summary. Copy it, then open the Gifties Instagram DM to send it privately. It does not automatically submit an order, book a courier, or take payment.</p>
       </form>
 
       <aside class="checkout-summary">
@@ -283,11 +283,12 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
       <h2>Your order request is ready ♡</h2>
       <p class="note">Copy this summary and send it to Gifties through your verified business contact channel. The address and phone number are included so Gifties can confirm delivery. This page does not transmit or store the request on a server.</p>
       <textarea id="order-request-text" readonly rows="15" aria-label="Order request summary"></textarea>
-      <div class="product-actions" style="margin-top:12px">
+      <div class="product-actions" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px">
         <button class="primary" type="button" id="copy-order-request">Copy order request</button>
+        <button class="small-btn" type="button" id="open-instagram-order">Open Gifties Instagram DM ↗</button>
         <button class="small-btn" type="button" id="download-order-request">Download request</button>
       </div>
-      <p id="copy-order-status" class="note" aria-live="polite" style="margin-top:8px"></p>
+      <p id="copy-order-status" class="note" aria-live="polite" style="margin-top:8px">First copy the request, then open Gifties' Instagram DM and paste it. Do not post your address or phone number publicly.</p>
     </section>
   </section>
 </main>
@@ -782,6 +783,12 @@ $("copy-order-request").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(preparedOrderText);$("copy-order-status").textContent="Order request copied. Paste it into your message to Gifties.";}
   catch(error){$("order-request-text").focus();$("order-request-text").select();$("copy-order-status").textContent="Select and copy the text above using Command + C.";}
 });
+$("open-instagram-order").addEventListener("click",()=>{
+  if(!preparedOrderText){alert("Prepare your order request first.");return;}
+  window.open("https://ig.me/m/gifties.0","_blank","noopener,noreferrer");
+  $("copy-order-status").textContent="Instagram opened in a new tab. Copy the order request above first, then paste it into the private Gifties DM. Your order has not been sent automatically.";
+});
+
 $("download-order-request").addEventListener("click",()=>{
   if(!preparedOrderText)return;
   const blob=new Blob([preparedOrderText],{type:"text/plain;charset=utf-8"});
