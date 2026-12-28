@@ -59,6 +59,7 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
 @media(max-width:600px){.checkout-form,.checkout-summary,.order-result{padding:16px}.delivery-options,.two-col{grid-template-columns:1fr}}
 
 
+.order-consent{display:flex;align-items:flex-start;gap:10px;background:#fff7fa;border:1px solid var(--border);border-radius:11px;padding:13px;margin:14px 0;font-size:13px;line-height:1.55}.order-consent input{width:auto;margin-top:3px;accent-color:var(--rose)}.honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .delivery-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 
 .delivery-choice{display:flex;align-items:flex-start;gap:9px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff9fb;cursor:pointer}
@@ -266,8 +267,13 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
           <p class="note" style="margin-top:10px">A real payment gateway must be connected through a secure backend and an account managed by a parent or guardian. Never put secret keys or banking credentials in this public GitHub website.</p>
         </section>
 
-        <button class="primary builder-submit" type="submit">Prepare my order request ♡</button>
-        <p class="note" style="margin-top:10px">This creates a copyable order summary. Copy it, then open the Gifties Instagram DM to send it privately. It does not automatically submit an order, book a courier, or take payment.</p>
+        <label class="order-consent" for="customer-consent">
+          <input id="customer-consent" type="checkbox" required>
+          <span>I agree that the name, phone number and delivery details entered above may be stored securely by Gifties to review and fulfil this order request. I understand that the order is not confirmed or paid until Gifties contacts me. *</span>
+        </label>
+        <div class="field honeypot" aria-hidden="true"><label for="website-trap">Leave this field blank</label><input id="website-trap" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="primary builder-submit" type="submit">Submit order request ♡</button>
+        <p class="note" style="margin-top:10px">Submitting saves this request to Gifties’ private order register. Gifties must still confirm stock, delivery availability, the final price and payment before accepting it.</p>
       </form>
 
       <aside class="checkout-summary">
@@ -281,14 +287,14 @@ footer{background:var(--pink);text-align:center;padding:32px 15px;color:var(--da
 
     <section id="order-request-result" class="order-result" hidden>
       <h2>Your order request is ready ♡</h2>
-      <p class="note">Copy this summary and send it to Gifties through your verified business contact channel. The address and phone number are included so Gifties can confirm delivery. This page does not transmit or store the request on a server.</p>
+      <p class="note" id="order-request-description">After submission, your request will be saved in Gifties’ private order register. It is not yet accepted or paid.</p>
       <textarea id="order-request-text" readonly rows="15" aria-label="Order request summary"></textarea>
       <div class="product-actions" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px">
         <button class="primary" type="button" id="copy-order-request">Copy order request</button>
         <button class="small-btn" type="button" id="open-instagram-order">Open Gifties Instagram DM ↗</button>
         <button class="small-btn" type="button" id="download-order-request">Download request</button>
       </div>
-      <p id="copy-order-status" class="note" aria-live="polite" style="margin-top:8px">First copy the request, then open Gifties' Instagram DM and paste it. Do not post your address or phone number publicly.</p>
+      <p id="copy-order-status" class="note" aria-live="polite" style="margin-top:8px">Your saved request is not yet confirmed. Keep your reference number and use the private Gifties contact channel for follow-up. Do not post your address or phone number publicly.</p>
     </section>
   </section>
 </main>
@@ -375,6 +381,8 @@ const CATEGORY_INFO = {
 };
 
 const screenIds=["home-screen","collection-screen","product-screen","custom-screen","checkout-screen"];
+const GIFTIES_ORDER_ENDPOINT="https://yklywowpuwrrqhmvdzvo.supabase.co/functions/v1/submit-gifties-order";
+const GIFTIES_SUPABASE_PUBLISHABLE_KEY="sb_publishable_9rcO9VzDsJN4_X_I4gsXog_H7fPWBLS";
 let currentCategory="bouquets";
 let currentProduct=null;
 let cart=loadCart();
@@ -731,7 +739,7 @@ pinInput.addEventListener("paste",()=>setTimeout(()=>pinInput.dispatchEvent(new 
 
 $("checkout-button").addEventListener("click",()=>{if(!cart.length){alert("Your cart is empty.");return}closeCart();renderCheckoutSummary();$("order-request-result").hidden=true;showScreen("checkout-screen")});
 let preparedOrderText="";
-$("delivery-form").addEventListener("submit",event=>{
+$("delivery-form").addEventListener("submit",async event=>{
   event.preventDefault();
   if(!cart.length){alert("Your cart is empty.");return;}
   const phone=$("customer-phone").value.trim();
@@ -739,6 +747,8 @@ $("delivery-form").addEventListener("submit",event=>{
   if(!/^[6-9][0-9]{9}$/.test(phone)){alert("Enter a valid 10-digit Indian mobile number.");$("customer-phone").focus();return;}
   if(!/^[0-9]{6}$/.test(pin)){alert("Enter a valid 6-digit PIN code.");$("address-pincode").focus();return;}
   if($("final-delivery-date").value<localToday()){alert("Choose today or a future delivery date.");$("final-delivery-date").focus();return;}
+  if(!$("customer-consent").checked){alert("Please agree to the order-data notice before submitting.");$("customer-consent").focus();return;}
+
   const method=document.querySelector('input[name="shipping-method"]:checked')?.value||"courier";
   const subtotal=cart.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.quantity||1),0);
   const lines=[];
@@ -769,14 +779,60 @@ $("delivery-form").addEventListener("submit",event=>{
   lines.push("Items subtotal (estimate): ₹"+subtotal.toFixed(0));
   lines.push("Delivery charge: TO BE CONFIRMED");
   lines.push("Final total: TO BE CONFIRMED BY GIFTIES");
-  lines.push("Payment: NOT PAID. Secure payment link to be shared after order, stock and delivery confirmation.");
+  lines.push("Payment: NOT PAID. Payment is only arranged after stock, delivery and final price confirmation.");
   lines.push("");
   lines.push("Please confirm product availability, delivery serviceability, delivery charge and final payable amount before payment.");
-  preparedOrderText=lines.join("\n");
-  $("order-request-text").value=preparedOrderText;
-  $("order-request-result").hidden=false;
-  $("copy-order-status").textContent="Request prepared. Copy it and send it through Gifties' verified contact channel. No information has been sent automatically.";
-  $("order-request-result").scrollIntoView({behavior:"smooth",block:"start"});
+
+  const submitButton=$("delivery-form").querySelector('button[type="submit"]');
+  submitButton.disabled=true;
+  submitButton.textContent="Saving your request…";
+  $("copy-order-status").textContent="Securely saving your order request…";
+  try{
+    const payload={
+      customerName:$("customer-name").value.trim(),
+      customerPhone:phone,
+      customerEmail:$("customer-email").value.trim(),
+      address:$("address-line").value.trim(),
+      landmark:$("address-landmark").value.trim(),
+      pincode:pin,
+      city:$("address-city").value.trim(),
+      state:$("address-state").value.trim(),
+      shippingMethod:method,
+      requestedDeliveryDate:$("final-delivery-date").value,
+      deliveryNotes:$("delivery-notes").value.trim(),
+      customerConsent:true,
+      websiteTrap:$("website-trap").value,
+      items:cart.map(item=>({kind:item.kind||"gift",name:item.name,price:Number(item.price||0),quantity:Number(item.quantity||1),details:Array.isArray(item.details)?item.details:[]}))
+    };
+    const response=await fetch(GIFTIES_ORDER_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":GIFTIES_SUPABASE_PUBLISHABLE_KEY},
+      body:JSON.stringify(payload)
+    });
+    let result={};
+    try{result=await response.json();}catch{}
+    if(!response.ok||!result.ok){throw new Error(result.error||"The request could not be saved. Please try again.");}
+    if(result.orderReference){
+      lines.splice(2,0,"Order reference: "+result.orderReference);
+      lines.push("Saved to Gifties order register: YES");
+    }
+    preparedOrderText=lines.join("\n");
+    $("order-request-text").value=preparedOrderText;
+    $("order-request-result").hidden=false;
+    $("order-request-description").textContent="Saved to Gifties’ private order register. Keep the reference number below for follow-up. This is a request only, not an accepted or paid order.";
+    $("copy-order-status").textContent="Saved successfully. Your reference is "+(result.orderReference||"pending")+". Gifties must still confirm the order, delivery charge and final total. No payment has been taken.";
+    $("order-request-result").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+    preparedOrderText=lines.join("\n");
+    $("order-request-text").value=preparedOrderText;
+    $("order-request-result").hidden=false;
+    $("order-request-description").textContent="Automatic submission did not save this request. Use the private Gifties contact option below; do not assume the request was received.";
+    $("copy-order-status").textContent="Could not save the request automatically: "+(error?.message||"connection error")+". You can still copy the request and send it privately to Gifties, but it has NOT been saved in the online order register.";
+    $("order-request-result").scrollIntoView({behavior:"smooth",block:"start"});
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent="Submit order request ♡";
+  }
 });
 $("copy-order-request").addEventListener("click",async()=>{
   if(!preparedOrderText)return;
