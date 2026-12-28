@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gifties.0 | Private Orders</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--pink:#f8dfe8;--pale:#fff7fa;--rose:#bd718c;--dark:#774456;--text:#654653;--line:#f0d3de}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--text);font:15px Arial,sans-serif}
+header{background:var(--pink);padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:Georgia,serif;color:var(--dark)}h1{margin:0;font-size:28px}.wrap{max-width:1100px;margin:30px auto;padding:0 18px}
+.panel,.order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #efd8e055}
+input,button,select{font:inherit;border-radius:10px;padding:11px;border:1px solid var(--line)}input{width:100%;margin:6px 0 14px}button{background:var(--rose);color:white;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#f7e7ed;color:var(--dark)}button:disabled{opacity:.55;cursor:not-allowed}
+label{font-weight:bold;color:var(--dark)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{color:#987687}.hidden{display:none!important}.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#f8e8ee;color:var(--dark);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.detail{background:#fff8fb;border-radius:10px;padding:10px;overflow-wrap:anywhere}.detail b{display:block;color:var(--dark);font-size:12px;margin-bottom:4px}
+.order h2{margin:0 0 10px;font-size:21px}.order select{max-width:220px;background:white}.msg{padding:10px;border-radius:10px;background:#fff1f5;margin:12px 0}.error{color:#9a2948}.success{color:#28734b}
+@media(max-width:600px){header{padding:16px}.wrap{margin:18px auto}.order{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><h1>gifties.0 ♡</h1><div class="muted">Private order dashboard</div></div><button id="logout" class="secondary hidden">Log out</button></header>
+<main class="wrap">
+<section id="loginPanel" class="panel">
+<h2>Owner login ♡</h2>
+<p class="muted">For the Gifties owner or authorised parent/guardian only.</p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Owner email">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="login">Log in</button><div id="loginMsg" class="msg hidden"></div>
+</section>
+<section id="ordersPanel" class="hidden">
+<div class="panel row"><div><h2>Incoming orders</h2><div class="muted" id="count">Loading…</div></div><button id="refresh" class="secondary">Refresh orders</button></div>
+<div id="notice" class="msg hidden"></div><div id="orders"></div>
+</section>
+</main>
+<script>
+const SUPABASE_URL = "https://yklywowpuwrrqhmvdzvo.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9rcO9VzDsJN4_X_I4gsXog_H7fPWBLS";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function message(el, text, kind="") {el.textContent=text;el.className="msg "+kind;el.classList.remove("hidden");}
+function showApp(signedIn){$("loginPanel").classList.toggle("hidden",signedIn);$("ordersPanel").classList.toggle("hidden",!signedIn);$("logout").classList.toggle("hidden",!signedIn);}
+async function loadOrders(){
+  $("count").textContent="Loading…";$("orders").innerHTML="";
+  const {data,error}=await client.from("gifties_orders").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error){$("count").textContent="Could not load orders";message($("notice"),error.message+" If login succeeds but access is denied, ask the project owner to assign the gifties_admin role to this account.","error");return;}
+  $("notice").classList.add("hidden");$("count").textContent=`${data.length} order(s)`;
+  if(!data.length){$("orders").innerHTML='<div class="panel muted">No orders yet.</div>';return;}
+  $("orders").innerHTML=data.map(o=>`
+  <article class="order">
+    <div class="row"><div><h2>${esc(o.order_reference)}</h2><span class="status">${esc(o.status)}</span> <span class="muted">${esc(new Date(o.created_at).toLocaleString())}</span></div></div>
+    <div class="grid" style="margin:14px 0">
+      <div class="detail"><b>Customer</b>${esc(o.customer_name)}<br>${esc(o.customer_phone)}<br>${esc(o.customer_email||"No email")}</div>
+      <div class="detail"><b>Delivery address</b>${esc(o.address)}${o.landmark?" · "+esc(o.landmark):""}<br>${esc(o.pincode)} · ${esc(o.city)}, ${esc(o.state)}<br>${esc(o.shipping_method)} · ${esc(o.requested_delivery_date)}</div>
+      <div class="detail"><b>Price estimate</b>₹${Number(o.items_subtotal||0).toFixed(2)}<br>Delivery: ${o.delivery_charge==null?"To confirm":"₹"+Number(o.delivery_charge).toFixed(2)}<br>Total: ${o.final_total==null?"To confirm":"₹"+Number(o.final_total).toFixed(2)}<br>Payment: ${esc(o.payment_status)}</div>
+    </div>
+    <div class="detail"><b>Gift selections</b><pre style="white-space:pre-wrap;font:13px Arial">${esc(JSON.stringify(o.cart_items,null,2))}</pre></div>
+    ${o.delivery_notes?`<p><b>Delivery notes:</b> ${esc(o.delivery_notes)}</p>`:""}
+    <div class="row" style="margin-top:14px">
+      <label>Order status<select data-id="${esc(o.id)}" data-field="status">
+        ${["new","reviewing","confirmed","cancelled","completed"].map(s=>`<option ${o.status===s?"selected":""} value="${s}">${s}</option>`).join("")}
+      </select></label>
+      <label>Payment status<select data-id="${esc(o.id)}" data-field="payment_status">
+        ${["unpaid","pending","paid","refunded"].map(s=>`<option ${o.payment_status===s?"selected":""} value="${s}">${s}</option>`).join("")}
+      </select></label>
+    </div>
+    <button class="save secondary" data-id="${esc(o.id)}" style="margin-top:10px">Save updates</button>
+  </article>`).join("");
+  document.querySelectorAll(".save").forEach(btn=>btn.addEventListener("click",async()=>{
+    const id=btn.dataset.id;const status=document.querySelector(`select[data-id="${id}"][data-field="status"]`).value;
+    const payment_status=document.querySelector(`select[data-id="${id}"][data-field="payment_status"]`).value;
+    btn.disabled=true;btn.textContent="Saving…";
+    const {error}=await client.from("gifties_orders").update({status,payment_status}).eq("id",id);
+    if(error){alert("Could not save: "+error.message);}else{alert("Order updated.");}
+    btn.disabled=false;btn.textContent="Save updates";loadOrders();
+  }));
+}
+$("login").addEventListener("click",async()=>{
+  $("login").disabled=true;message($("loginMsg"),"Signing in…");
+  const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error){message($("loginMsg"),error.message,"error");}else{showApp(true);loadOrders();}
+  $("login").disabled=false;
+});
+$("logout").addEventListener("click",async()=>{await client.auth.signOut();showApp(false);});
+$("refresh").addEventListener("click",loadOrders);
+client.auth.getSession().then(({data})=>{const signed=!!data.session;showApp(signed);if(signed)loadOrders();});
+client.auth.onAuthStateChange((_event,session)=>{showApp(!!session);if(session)loadOrders();});
+</script>
+</body>
+</html>
